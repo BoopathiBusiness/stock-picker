@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Picker</title>
+<style>
+:root{--bk:#0b0f0d;--bk2:#161c19;--wh:#fff;--bg:#f5f7f6;--ink:#0b0f0d;--mute:#69756f;--line:#e6ebe8;
+--g:#00b35c;--g2:#00d86f;--gs:#e7f8ef;--r:#e5484d;--rs:#fdecec;--am:#f5a524;--soft:#f1f4f2;--tr:#eef2f0;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+/* header */
+header{background:var(--bk);color:#fff;position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.3px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--g2),var(--g));display:grid;place-items:center;font-style:normal;color:#000;font-size:16px}
+.logo span{color:var(--g2)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;color:#b9c4bf;font:inherit;font-weight:600;padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--g);color:#000}
+nav button:not(.on):hover{color:#fff;background:var(--bk2)}
+/* hero */
+.hero{background:radial-gradient(1200px 300px at 80% -50%,rgba(0,216,111,.28),transparent),var(--bk);color:#fff;padding:26px 0 30px}
+.hero h1{margin:0;font-size:30px;letter-spacing:-.6px;line-height:1.15}.hero h1 b{color:var(--g2)}
+.hero p{margin:8px 0 0;color:#a9b6b0;max-width:640px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--bk2);border:1px solid #232b27;border-radius:12px;padding:8px 14px}.stat b{display:block;font-size:17px}.stat span{font-size:11.5px;color:#8b9892}
+main{margin-top:22px;padding-bottom:50px}
+/* section + cards */
+.sec{margin-bottom:28px}
+.sh{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 2px 14px;padding-left:12px;border-left:4px solid var(--g)}
+.sh h2{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;font-weight:700;background:var(--bk);color:var(--g2);border-radius:6px;padding:3px 8px;letter-spacing:.3px}
+.sh p{margin:0;color:var(--mute);font-size:12.5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+.card{background:var(--wh);border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .2s,box-shadow .2s}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--g2),var(--g),#0b0f0d)}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 16px 36px rgba(0,120,60,.13)}
+.ct{padding:20px 18px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.ct>div:first-child{min-width:0}
+.nm{font-size:18px;font-weight:750;letter-spacing:-.3px;cursor:pointer}.nm:hover{color:var(--g)}
+.sub{color:var(--mute);font-size:12px}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;flex:none;background:conic-gradient(var(--c,var(--g)) calc(var(--p)*1%),#e9eeeb 0);display:grid;place-items:center}
+.ring div{width:58px;height:58px;border-radius:50%;background:var(--wh);display:grid;place-items:center;text-align:center;line-height:1}
+.rings{display:flex;gap:10px;flex:none}
+.rg{position:relative;width:88px;height:88px;cursor:pointer;border-radius:50%;transition:transform .25s cubic-bezier(.3,1.6,.5,1),filter .25s}
+.rg:hover{transform:scale(1.1) translateY(-2px);filter:drop-shadow(0 8px 14px var(--glow))}
+.rg svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 3px 6px var(--glow))}
+.rg .tr{fill:none;stroke:var(--tr);stroke-width:8}
+.rg .ar{fill:none;stroke-width:8;stroke-linecap:round;stroke-dasharray:226.2;stroke-dashoffset:226.2;animation:fillr 1.2s cubic-bezier(.2,.8,.2,1) .15s forwards}
+@keyframes fillr{to{stroke-dashoffset:var(--o)}}
+.rg .in{position:absolute;inset:13px;border-radius:50%;background:var(--wh);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 1px 3px rgba(0,0,0,.06)}
+.rg .in b{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1;color:var(--c1)}
+.rg .in small{font-size:7.5px;font-weight:700;letter-spacing:.6px;color:var(--mute);margin-top:4px;text-align:center;line-height:1.1}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 18px 0}
+.rchips span{font-size:11px;font-weight:600;color:var(--mute);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.bt{margin:12px 18px 0;font-size:12.5px;color:var(--mute);background:linear-gradient(90deg,var(--gs),var(--wh));border-left:3px solid var(--g);border-radius:10px;padding:9px 12px}
+.pop{display:flex;gap:18px;align-items:center}.pop .rg{width:130px;height:130px;flex:none}.pop .rg .in{inset:19px}.pop .rg .in b{font-size:30px}.pop .rg .in small{font-size:10px}
+.bars{display:grid;gap:8px;margin-top:6px}.bars div{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:12.5px}
+.bars i{height:9px;border-radius:9px;background:var(--tr);overflow:hidden;display:block}.bars i u{display:block;height:100%;border-radius:9px;background:var(--bc,var(--g))}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px}
+.lv div{border-radius:12px;padding:10px;background:var(--bg)}.lv span{display:block;font-size:11px;color:var(--mute)}.lv b{font-size:16px}
+.lv .buy{background:var(--bk);color:#fff}.lv .buy span{color:#9fb0a8}
+.lv .sl b{color:var(--r)}.lv .tg b{color:var(--g)}
+.lv small{display:block;font-size:11px;font-weight:600}.lv .sl small{color:var(--r)}.lv .tg small{color:var(--g)}
+.why{padding:0 18px}.why h4,.pane h4{margin:0 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute)}
+.why ul{margin:0;padding:0;list-style:none}.why li{padding:3px 0 3px 22px;position:relative}
+.why li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+details{margin:12px 18px 0;border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;padding:10px 12px;font-weight:650;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--g);font-weight:800}details[open] summary:after{content:"−"}
+.pane{padding:0 12px 12px}.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dd ul{margin:0;padding-left:16px}.dd li{margin:3px 0;font-size:13px}
+.do h4{color:var(--g)}.dont h4{color:var(--r)}
+.ck label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:13px}
+.ck input{accent-color:var(--g);width:16px;height:16px;margin-top:2px}
+.ck .done{color:var(--mute);text-decoration:line-through}
+.cf{margin-top:auto;padding:14px 18px 18px;display:flex;gap:8px}
+.btn{border:0;border-radius:11px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.g{background:var(--g);color:#000}.btn.g:hover{background:var(--g2)}
+.btn.k{background:var(--bk);color:#fff}.btn.o{background:var(--wh);border:1px solid var(--line);color:var(--ink)}
+.btn.r{background:var(--rs);color:var(--r)}.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:9px}
+.grow{flex:1}
+.empty{background:var(--wh);border:1.5px dashed var(--line);border-radius:18px;padding:34px;text-align:center;color:var(--mute)}
+/* portfolio */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--wh);border-radius:16px;padding:14px 16px;box-shadow:var(--sh);border:1px solid var(--line)}
+.tile span{font-size:12px;color:var(--mute)}.tile b{display:block;font-size:22px;letter-spacing:-.4px}
+.tile.dark{background:var(--bk);color:#fff;border-color:var(--bk)}.tile.dark span{color:#9fb0a8}
+.pos{color:var(--g)!important}.neg{color:var(--r)!important}
+.st{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px}
+.st.ok{background:var(--gs);color:var(--g)}.st.warn{background:var(--wh)4e0;color:#b9770e}.st.bad{background:var(--rs);color:var(--r)}.st.win{background:var(--bk);color:var(--g2)}
+.track{height:8px;border-radius:5px;background:linear-gradient(90deg,var(--rs),var(--tr),var(--gs));position:relative;margin:18px 18px 4px}
+.track i{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--bk);border:3px solid var(--g2);transform:translateX(-50%)}
+.tl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin:0 18px}
+.lots{margin:10px 18px 0;font-size:12.5px;width:calc(100% - 36px);border-collapse:collapse}
+.lots td,.lots th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right}.lots td:first-child,.lots th:first-child{text-align:left}
+.lots th{color:var(--mute);font-weight:600;font-size:11px}
+/* table */
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--wh);color:var(--ink);width:100%}
+input:focus,select:focus{outline:2px solid var(--g);border-color:transparent}
+.tbl{overflow-x:auto;background:var(--wh);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+table.all{width:100%;border-collapse:collapse}table.all th,table.all td{padding:11px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+table.all th{font-size:11.5px;color:var(--mute);background:var(--soft)}table.all td:first-child,table.all th:first-child{text-align:left}
+table.all tbody tr{cursor:pointer}table.all tbody tr:hover{background:var(--soft)}
+.pill{display:inline-block;min-width:34px;text-align:center;border-radius:7px;padding:2px 6px;font-weight:700;font-size:12px;background:var(--bg)}
+.pill.h{background:var(--gs);color:var(--g)}
+/* guide */
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.gcard{background:var(--wh);border-radius:18px;padding:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+.gcard h3{margin:0 0 8px;font-size:16px}.gcard ul{margin:0;padding-left:18px}.gcard li{margin:4px 0}
+.gcard.dark{background:var(--bk);color:#e8efeb;border-color:var(--bk)}.gcard.dark h3{color:var(--g2)}
+/* modal */
+dialog{border:0;background:var(--wh);color:var(--ink);border-radius:20px;padding:0;width:min(720px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,10,8,.55);backdrop-filter:blur(2px)}
+.mh{background:var(--bk);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;gap:10px}
+.mh .sub{color:#9fb0a8}.mb{padding:18px 20px;max-height:72vh;overflow:auto}
+.x{background:var(--bk2);color:#fff;border:0;border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer;flex:none}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:16px}
+.kv div{background:var(--bg);border-radius:11px;padding:8px 10px}.kv span{display:block;font-size:11px;color:var(--mute)}
+.news a{display:block;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}.news a:hover{color:var(--g)}
+.news small{color:var(--mute)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form label{font-size:12px;color:var(--mute);display:block}
+.form .full{grid-column:1/-1}
+.note{margin-top:20px;font-size:12px;color:var(--mute);background:var(--wh);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bk);color:#fff;padding:10px 16px;border-radius:12px;border-left:4px solid var(--g2);opacity:0;transition:.25s;z-index:50}
+.toast.on{opacity:1}
+.sbar{background:var(--bk);border-top:1px solid #1d2420;padding:10px 0}
+.sin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sbox{flex:1;min-width:220px;position:relative}.sbox input{background:var(--bk2);border-color:#2a332e;color:#fff}
+.sbox input::placeholder{color:#7d8a84}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--wh);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:30;overflow:hidden}
+.sugg div{padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}.sugg div:hover,.sugg div.on{background:var(--gs)}
+.sugg small{color:var(--mute)}
+.btn.k2{background:var(--bk2);color:#fff;border:1px solid #2a332e}.btn.k2:hover{border-color:var(--g)}.btn:disabled{opacity:.6;cursor:wait}
+.sdate{font-size:12px;color:#9fb0a8;white-space:nowrap}.sdate.old{color:var(--am)}
+.prog{display:flex;align-items:center;gap:10px;margin-top:8px;color:#cfe;font-size:12.5px}
+.pbar{flex:1;height:8px;background:var(--bk2);border-radius:5px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--g2));transition:width .4s}
+.xb{font-size:10px;font-weight:800;background:var(--bk);color:var(--g2);border-radius:5px;padding:1px 6px;margin-right:3px;letter-spacing:.4px}
+.gb{font-size:10px;font-weight:700;background:var(--gs);color:var(--g);border-radius:5px;padding:1px 6px;margin-right:3px}
+.mh .gb{background:#1f2a24;color:var(--g2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--wh);border-radius:999px;padding:7px 13px;font:inherit;font-weight:600;cursor:pointer}
+.chip.on{background:var(--bk);color:var(--g2);border-color:var(--bk)}
+.found{font-size:11px;font-weight:700;background:var(--am);color:#000;border-radius:6px;padding:2px 7px;margin-left:6px}
+@media(max-width:600px){.sdate{width:100%}.hero h1{font-size:24px}.cards{grid-template-columns:1fr}.lv b{font-size:14.5px}.dd{grid-template-columns:1fr}.form{grid-template-columns:1fr}.bar{height:auto;flex-direction:column;align-items:stretch;gap:6px;padding:10px 18px}
+ .ct{flex-direction:column}.rings{gap:14px}.pop{flex-direction:column;align-items:stretch}.pop .rg{align-self:center}.bars div{grid-template-columns:100px 1fr 40px}
+ .bar{position:relative}.themes{position:absolute;top:14px;right:0;margin:0}.hdr-r{display:block}}
+/* themes */
+[data-theme=dark]{--bk:#050807;--bk2:#151c18;--bg:#0b0f0d;--wh:#141a17;--ink:#e7eeea;--mute:#8e9b95;--line:#26302b;--gs:#0f2a1c;--rs:#2e1517;--soft:#1b2320;--tr:#27312c;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 26px rgba(0,0,0,.35)}
+[data-theme=gold]{--bk:#03140c;--bk2:#0b2418;--bg:#061a11;--wh:#0c2619;--ink:#f4ecd6;--mute:#aab9a4;--line:#1f4232;--g:#d4af37;--g2:#f3d26b;--gs:#2a2a10;--rs:#3a1516;--soft:#11301f;--tr:#1f4232;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 26px rgba(0,0,0,.35)}
+[data-theme=gold] .hero{background:radial-gradient(1200px 300px at 80% -50%,rgba(212,175,55,.30),transparent),var(--bk)}
+[data-theme=gold] .card:before{background:linear-gradient(90deg,#f3d26b,#d4af37,#00b35c)}
+[data-theme=dark] .lv .buy,[data-theme=gold] .lv .buy{border:1px solid var(--line)}
+[data-theme=dark] .st.warn,[data-theme=gold] .st.warn{background:#3a2a0c;color:#f5b041}
+.themes{display:flex;gap:6px;margin-left:10px}
+.themes button{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid #3a443f;padding:0;transition:transform .15s}
+.themes button:hover{transform:scale(1.15)}.themes button.on{border-color:var(--g2);box-shadow:0 0 0 2px var(--bk),0 0 0 4px var(--g2)}
+.themes .tw{background:#fff}.themes .td{background:#141a17}.themes .tg{background:linear-gradient(135deg,#0c2619 50%,#d4af37 50%)}
+.hdr-r{display:flex;align-items:center;gap:6px;min-width:0}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="logo"><i>▲</i>Stock<span>Picker</span></div><div class="hdr-r"><nav id="nav"></nav><div class="themes" id="themes"></div></div></div></header>
+<div class="sbar"><div class="wrap sin">
+ <div class="sbox"><input id="sq" type="search" autocomplete="off" placeholder="Search any NSE stock - name or symbol (e.g. Asian Paints, IRCTC)"><div id="sugg" class="sugg"></div></div>
+ <button class="btn g" onclick="searchStock()">Search</button>
+ <button class="btn k2" id="rbtn" onclick="refreshAll()">⟳ Get up to date</button>
+ <div class="sdate" id="sdate"></div>
+</div><div class="wrap"><div id="prog" class="prog" hidden><div class="pbar"><i id="pfill"></i></div><span id="ptxt"></span></div></div></div>
+<section class="hero"><div class="wrap" id="hero"></div></section>
+<main class="wrap" id="main"></main>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast"></div>
+<script>
+const THEMES=[['white','tw','White'],['dark','td','Dark'],['gold','tg','Green & gold']];
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('sp_theme',t);document.querySelectorAll('#themes button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+document.getElementById('themes').innerHTML=THEMES.map(([t,c,n])=>`<button class="${c}" data-t="${t}" title="${n} theme" onclick="setTheme('${t}')"></button>`).join('');
+setTheme(localStorage.getItem('sp_theme')||'white');
+let D=/*__DATA__*/null;
+const APP=location.host==='appassets.androidplatform.net';   // running inside the phone app
+const DATA_URL='https://raw.githubusercontent.com/BoopathiBusiness/stock-picker/data/data.json';
+if(APP){try{const c=JSON.parse(localStorage.getItem('sp_data'));if(c&&(c.ts||0)>(D.ts||0))D=c}catch(e){}}
+const S=Object.fromEntries(D.stocks.map(s=>[s.symbol,s]));
+const HZ={y1:{t:'1 Year',hold:'Hold ~1 year'},y2:{t:'2 Years',hold:'Hold ~2 years'},y15:{t:'10-15 Years',hold:'Buy & hold for the future'},mb:{t:'Multibagger',hold:'Multibagger ideas (~3 yrs, higher risk)'},sc:{t:'Small Cap',hold:'Small-cap ideas (~3 yrs, high risk)'}};
+const RC=l=>l==='Low'?'#16a34a':l==='Medium'?'#f59e0b':'#dc2626';
+const RP={g:['#00e07a','#00a352','rgba(0,179,92,.35)','var(--ink)'],lo:['#4ade80','#16a34a','rgba(22,163,74,.35)','#16a34a'],me:['#fbbf24','#f97316','rgba(249,115,22,.35)','#ea7a0c'],hi:['#fb7185','#dc2626','rgba(220,38,38,.35)','#dc2626']};
+const RK=l=>l==='Low'?'lo':l==='Medium'?'me':'hi';let RID=0;
+const ring=(v,lab,txt,k,on)=>{const p=RP[k]||RP.g,id='rg'+(++RID),o=(226.2*(1-Math.max(0,Math.min(100,+v||0))/100)).toFixed(1);
+ return `<div class="rg" style="--glow:${p[2]};--c1:${p[3]}" onclick="${on||''}" title="Tap for details"><svg viewBox="0 0 84 84"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><circle class="tr" cx="42" cy="42" r="36"/><circle class="ar" cx="42" cy="42" r="36" stroke="url(#${id})" style="--o:${o}"/></svg><div class="in"><b>${txt}</b><small>${lab}</small></div></div>`};
+function ringPop(sym,k,t){const s=S[sym],z=s[k]||{},bt=z.bt||{},bar=(n,v,mx,c)=>`<div><span>${n}</span><i><u style="width:${Math.max(0,Math.min(100,(+v||0)/mx*100))}%;--bc:${c}"></u></i><b>${v==null?'-':Math.round(v)}${mx===100?'%':'/'+mx}</b></div>`;
+ let big,body,txt;
+ if(t==='s'){big=ring(bt.success,'SUCCESS',`${bt.success??'-'}%`,'g');
+  body=k==='y15'?bar('5-yr holds > 8%/yr',bt.success,100,'#00b35c')+bar('Missed 8%/yr',100-(bt.success||0),100,'#e5484d')
+   :bar('Profit or target',bt.success,100,'#00b35c')+bar('Target hit first',bt.target_hit,100,'#00d86f')+bar('Stop loss / loss',100-(bt.success||0),100,'#e5484d');
+  txt=k==='y15'?`Every past 5-year hold of ${s.name} in 15 years. Worst 5 years: ${pct(bt.worst5y)}/yr.`:`The ${HZ[k].t} plan (same stop loss % and target %) tested on <b>${bt.trades}</b> past buys when the trend was up. Price only - past results do not promise future results.`}
+ else{const r=s.risk||{},h=s.h,cl_=v=>Math.max(0,Math.min(1,v)),de=s.f.de,fin=s.sector==='Financial Services';
+  big=ring(r.score,(r.level||'-').toUpperCase()+' RISK',r.score??'-',RK(r.level));
+  body=bar('Yearly swing',cl_(((h.vol||30)-15)/35)*35,35,'#f97316')+bar('Worst past fall',cl_((-(h.maxdd||-50)-30)/50)*25,25,'#dc2626')+bar('Company size',{'Nifty 50':0,'Next 50':5,'Midcap':12,'Smallcap':20}[s.group]??15,20,'#f59e0b')+bar('Debt',de!=null&&!fin&&de>.5?(de>1?10:5):0,10,'#a855f7')+bar('Commodity sector',['Basic Materials','Energy'].includes(s.sector)?10:0,10,'#64748b');
+  txt=`Risk 0-100: under 35 Low, 35-59 Medium, 60+ High. ${(r.why||[]).join(' · ')}.`}
+ document.getElementById('dlg').innerHTML=`<div class="mh"><div><b style="font-size:18px">${s.name}</b><div class="sub">${t==='s'?'Success % · '+(HZ[k]?.t||'')+' plan':'Risk factor'}</div></div><button class="x" onclick="dlg.close()">×</button></div>
+ <div class="mb"><div class="pop">${big}<div class="bars" style="flex:1">${body}</div></div><p class="sub" style="margin-top:14px">${txt}</p></div>`;dlg.showModal()}
+const riskB=s=>s.risk?`<b style="color:${RC(s.risk.level)}">${s.risk.level} (${s.risk.score})</b>`:'-';
+const badges=s=>`<span class="xb">NSE</span>${s.group&&s.group!=='Other'?`<span class="gb">${s.group}</span>`:''}`;
+const inr=v=>v==null?'-':'₹'+Number(v).toLocaleString('en-IN',{maximumFractionDigits:v>=1000?0:1});
+const pct=(v,s)=>v==null?'-':(s&&v>0?'+':'')+(+v).toFixed(1)+'%';
+const cl=v=>v==null?'':v>=0?'pos':'neg';
+const today=()=>new Date().toISOString().slice(0,10);
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+let tab='picks';
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+const CHECK={
+ y1:['I read the "Why buy" points','Price today is close to the buy price shown','I will place the stop loss in my broker app right after buying','This stock is under 10-15% of my money','I can hold for about 1 year'],
+ y2:['I read the "Why buy" points','I checked the last quarterly result (profit & sales up)','I will place / note the stop loss','This stock is under 10-15% of my money','I can hold for about 2 years without needing this money'],
+ y15:['I understand the business and believe it will be bigger in 10 years','I will buy in parts (SIP style), not all at once','I will not need this money for 10+ years','I will review results every 3-6 months','This stock is under 10-15% of my money'],
+ mb:['I know this is a higher-risk, smaller company','I will put only a small amount (under 5% of my money)','I will place the stop loss and respect it','I checked the last 2 quarterly results (sales & profit growing)','I can hold about 3 years'],
+ sc:['I know small companies can fall 50% or more','I will put only a small amount (under 3-5% of my money)','I will place the stop loss and respect it','I checked the last 2 quarterly results and promoter holding','I can hold about 3 years']};
+const AFTER=['Stop loss set in broker app','Result dates noted in calendar','Reviewed this quarter','Still above 200-day average'];
+/* ---------- nav ---------- */
+const TABS=[['picks','Top Picks'],['port','My Portfolio'],['watch','Watchlist'],['all','All Stocks'],['guide','Guide']];
+const nav=document.getElementById('nav');
+TABS.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{tab=k;draw();scrollTo(0,0)};nav.appendChild(b)});
+function draw(){
+ [...nav.children].forEach((b,i)=>b.classList.toggle('on',TABS[i][0]===tab));
+ ({picks:drawPicks,port:drawPort,watch:drawWatch,all:drawAll,guide:drawGuide})[tab]();
+}
+function hero(h1,p,stats){document.getElementById('hero').innerHTML=`<h1>${h1}</h1><p>${p}</p><div class="stats">${stats.map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}</div>`}
+/* ---------- picks ---------- */
+function card(s,k){
+ const z=s[k],bt=z.bt||{},key=`ck_${k}_${s.symbol}`,ck=LS.get(key,[]);
+ const lv=k==='y15'
+  ?`<div class="buy"><span>Buy today</span><b>${inr(z.buy)}</b></div><div class="tg"><span>In 10 yrs*</span><b>${inr(z.t10)}</b><small>${z.growth}%/yr</small></div><div class="tg"><span>In 15 yrs*</span><b>${inr(z.t15)}</b><small>guess</small></div>`
+  :`<div class="buy"><span>Buy today</span><b>${inr(z.buy)}</b></div><div class="sl"><span>Stop loss</span><b>${inr(z.sl)}</b><small>-${z.risk}%</small></div><div class="tg"><span>Target</span><b>${inr(z.target)}</b><small>+${z.gain}%</small></div>`;
+ const btl=k==='y15'?`In <b>${bt.success}%</b> of past 5-year holds it grew over 8%/yr (better than an FD). Worst 5 years: ${pct(bt.worst5y)}/yr.`
+  :`Same plan tested on ${bt.trades} past buys: target hit <b>${bt.target_hit}%</b>, ended in profit or target <b>${bt.success}%</b>. Reward ${z.rr}× the risk.`;
+ const steps=CHECK[k].map((c,i)=>`<label><input type="checkbox" ${ck.includes(i)?'checked':''} onchange="tick('${key}',${i},this)"><span class="${ck.includes(i)?'done':''}">${c}</span></label>`).join('');
+ return `<div class="card">
+ <div class="ct"><div><div class="nm" onclick="openS('${s.symbol}')">${s.name}</div><div class="sub">${badges(s)} ${s.symbol} · ${s.sector} · Score ${z.score}</div></div>
+ <div class="rings">${ring(bt.success,'SUCCESS',`${bt.success??'-'}%`,'g',`ringPop('${s.symbol}','${k}','s')`)}${ring(s.risk?.score,(s.risk?.level||'-').toUpperCase()+' RISK',s.risk?.score??'-',RK(s.risk?.level),`ringPop('${s.symbol}','${k}','r')`)}</div></div>
+ <div class="bt">${btl}</div>
+ <div class="rchips">${(s.risk?.why||[]).map(w=>`<span>${w}</span>`).join('')}</div>
+ <div class="lv">${lv}</div>
+ <div class="why"><h4>Why buy</h4><ul>${s.hints.why.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+ <details><summary>What to do / not do</summary><div class="pane dd"><div class="do"><h4>Do</h4><ul>${s.hints.do.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="dont"><h4>Don't</h4><ul>${s.hints.dont.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></details>
+ <details><summary>Before-you-buy checklist (${ck.length}/${CHECK[k].length})</summary><div class="pane ck">${steps}</div></details>
+ <div class="cf"><button class="btn g grow" onclick="buyForm('${s.symbol}','${k}')">I bought this</button><button class="btn o" onclick="openS('${s.symbol}')">Details</button>${wBtn(s.symbol)}</div></div>`}
+function tick(key,i,el){let a=LS.get(key,[]);a=el.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);LS.set(key,a);el.nextElementSibling.className=el.checked?'done':'';const sm=el.closest('details').querySelector('summary');sm.textContent=sm.textContent.replace(/\(\d+\//,`(${a.length}/`)}
+function drawPicks(){
+ hero(`Top <b>2 picks</b> for each time frame`,`If you buy today (${D.asof}). Success % = how often the same plan worked on this stock in the past 15 years. Risk = how hard it can swing and fall (Low / Medium / High). Past results do not promise future results.`,
+  [[D.count,'stocks checked'],['15 yrs','price history'],['NSE','all prices'],['5','pick groups'],[D.asof.split(',')[0],'data date']]);
+ document.getElementById('main').innerHTML=Object.entries(HZ).map(([k,h],i)=>{
+  const ps=D.picks[k].map(x=>S[x]);
+  return `<div class="sec ${i===0?'first':''}"><div class="sh"><h2><span class="tag">${h.t.toUpperCase()}</span>${h.hold}</h2><p>${k==='y15'?'No price stop loss: review only if the business weakens.':k==='mb'?'Fast-growing mid-cap companies. Can double - or fall hard. Small amounts only.':k==='sc'?'Best small companies today. Biggest swings - small amounts only, always use the stop loss.':'Exit at stop loss or target, whichever comes first.'}</p></div>
+  ${ps.length?`<div class="cards">${ps.map(s=>card(s,k)).join('')}</div>`:'<div class="empty">No stock passes every check today. Waiting is also a decision.</div>'}</div>`}).join('')+note();
+}
+function note(){return `<div class="note"><b>Research tool only, not financial advice.</b> Data from Yahoo Finance (free, may be late or missing). Company numbers are today's values, so the past test checks price behaviour only. * 10/15-year values assume steady growth and can be much lower. Picks are listed A-Z.</div>`}
+/* ---------- portfolio ---------- */
+const H=()=>LS.get('sp_holdings',[]);const setH=h=>LS.set('sp_holdings',h);
+function calc(h){const q=h.lots.reduce((a,l)=>a+ +l.qty,0),inv=h.lots.reduce((a,l)=>a+l.qty*l.price,0),avg=q?inv/q:0,cur=S[h.symbol]?.price??avg;return{q,inv,avg,cur,val:q*cur,pl:q*cur-inv,plp:inv?(q*cur/inv-1)*100:0}}
+function status(h,c){if(h.horizon==='y15'){return S[h.symbol]&&c.cur<S[h.symbol].t.d200?['warn','Below 200-day avg - review business']:['ok','Long-term hold']}
+ if(h.target&&c.cur>=h.target)return['win','Target hit - book profit'];if(h.sl&&c.cur<=h.sl)return['bad','Stop loss hit - exit as planned'];
+ if(h.sl&&c.cur<=h.sl*1.05)return['warn','Near stop loss'];return['ok','On track']}
+function drawPort(){
+ const hs=H();let inv=0,val=0;hs.forEach(h=>{const c=calc(h);inv+=c.inv;val+=c.val});
+ hero(`My <b>Portfolio</b>`,`Track what you bought. Add more buys to the same stock any time; the average price updates itself. Saved only in this browser on this laptop.`,
+  [[hs.length,'stocks held'],[inr(Math.round(inv)),'invested'],[inr(Math.round(val)),'value now'],[`<span class="${cl(val-inv)}">${pct(inv?(val/inv-1)*100:0,1)}</span>`,'overall P&L']]);
+ const opts=D.stocks.map(s=>`<option value="${s.symbol}">${s.name}</option>`).join('');
+ let h=`<div class="tiles"><div class="tile dark"><span>Invested</span><b>${inr(Math.round(inv))}</b></div><div class="tile"><span>Current value</span><b>${inr(Math.round(val))}</b></div><div class="tile"><span>Profit / loss</span><b class="${cl(val-inv)}">${inr(Math.round(val-inv))}</b></div><div class="tile"><span>Prices as of</span><b style="font-size:15px">${D.asof}</b></div></div>
+ <div class="tools"><select id="addsel" style="max-width:320px">${opts}</select><button class="btn g" onclick="buyForm(document.getElementById('addsel').value,'y1')">+ Add stock</button><span class="grow"></span><button class="btn o sm" onclick="exportH()">Backup</button><label class="btn o sm" style="cursor:pointer">Restore<input type="file" accept=".json" hidden onchange="importH(this)"></label></div>`;
+ if(!hs.length)h+=`<div class="empty">Nothing here yet. Tap <b>I bought this</b> on a pick, or add any stock above.</div>`;
+ else h+=`<div class="cards">${hs.map((x,i)=>{const c=calc(x),[sc,st]=status(x,c),ck=x.after||[];
+  const lo=x.sl||c.avg*0.8,hi=x.target||c.avg*1.3,pos=Math.max(0,Math.min(100,(c.cur-lo)/(hi-lo)*100));
+  return `<div class="card"><div class="ct"><div><div class="nm" onclick="openS('${x.symbol}')">${x.name}</div><div class="sub">${HZ[x.horizon].t} plan · ${c.q} shares · avg ${inr(c.avg)}</div></div><div style="text-align:right"><span class="st ${sc}">${st}</span><div style="font-size:20px;font-weight:800;margin-top:6px" class="${cl(c.pl)}">${pct(c.plp,1)}</div></div></div>
+  <div class="lv"><div class="buy"><span>Now</span><b>${inr(c.cur)}</b></div><div class="sl"><span>Stop loss</span><b>${x.horizon==='y15'?'Review':inr(x.sl)}</b></div><div class="tg"><span>Target</span><b>${x.horizon==='y15'?'Long term':inr(x.target)}</b></div></div>
+  ${x.horizon!=='y15'?`<div class="track"><i style="left:${pos}%"></i></div><div class="tl"><span>SL ${inr(lo)}</span><span>Target ${inr(hi)}</span></div>`:''}
+  <table class="lots"><tr><th>Buy date</th><th>Qty</th><th>Price</th><th>Amount</th><th></th></tr>${x.lots.map((l,j)=>`<tr><td>${l.date}</td><td>${l.qty}</td><td>${inr(l.price)}</td><td>${inr(Math.round(l.qty*l.price))}</td><td><a href="#" onclick="delLot(${i},${j});return false" style="color:var(--r)">×</a></td></tr>`).join('')}<tr><th>Total</th><th>${c.q}</th><th>${inr(c.avg)}</th><th>${inr(Math.round(c.inv))}</th><th></th></tr></table>
+  <details><summary>After-buy checklist (${ck.length}/${AFTER.length})</summary><div class="pane ck">${AFTER.map((a,j)=>`<label><input type="checkbox" ${ck.includes(j)?'checked':''} onchange="tickAfter(${i},${j},this)"><span class="${ck.includes(j)?'done':''}">${a}</span></label>`).join('')}</div></details>
+  <div class="cf"><button class="btn g grow" onclick="buyForm('${x.symbol}','${x.horizon}',${i})">+ Add more</button><button class="btn o" onclick="editPlan(${i})">Edit plan</button>${wBtn(x.symbol)}<button class="btn r" onclick="delH(${i})">Remove</button></div></div>`}).join('')}</div>`;
+ document.getElementById('main').innerHTML=h+note();
+}
+/* ---------- watchlist ---------- */
+const W=()=>LS.get('sp_watch',[]),setW=w=>LS.set('sp_watch',w),isW=sym=>W().some(x=>x.symbol===sym);
+const wBtn=sym=>`<button class="btn o" onclick="toggleW('${sym}')">${isW(sym)?'★ Watching':'☆ Watch'}</button>`;
+function addW(sym,quiet){const w=W();if(w.some(x=>x.symbol===sym)||!S[sym])return;w.push({symbol:sym,name:S[sym].name,added:today(),addp:S[sym].price,below:null});w.sort((a,b)=>a.name.localeCompare(b.name));setW(w);if(!quiet)toast('Added to watchlist')}
+function toggleW(sym){if(isW(sym)){setW(W().filter(x=>x.symbol!==sym));toast('Removed from watchlist')}else addW(sym);const o=dlg.open;if(o)dlg.close();draw();if(o)openS(sym)}
+function setBelow(sym,v){const w=W(),x=w.find(y=>y.symbol===sym);if(x){x.below=+v||null;setW(w);draw()}}
+function fits(s){const sc=s.scores,su=z=>z?.bt?.success??0,f=[];
+ if((s.y1.rr||0)>=1.5&&sc.tech>=66&&su(s.y1)>=55)f.push('y1');
+ if((s.y2.rr||0)>=1.5&&sc.fund>=50&&su(s.y2)>=55)f.push('y2');
+ if(sc.fund>=58&&s.h.c10!=null&&su(s.y15)>=55)f.push('y15');
+ if(s.mb&&s.mb.score>=70&&['Midcap','Other'].includes(s.group)&&(s.mb.rr||0)>=1.5&&su(s.mb)>=55)f.push('mb');
+ if(s.sc&&s.group==='Smallcap'&&sc.fund>=50&&(s.sc.rr||0)>=1.5&&su(s.sc)>=55)f.push('sc');
+ return f}
+function drawWatch(){
+ const w=W(),hs=H();
+ hero(`My <b>Watchlist</b>`,`Stocks you want to buy, or buy again. Before you invest, tap <b>Get up to date</b>, then check here. Green = fits a plan today.`,
+  [[w.length,'watching'],[w.filter(x=>S[x.symbol]&&fits(S[x.symbol]).length).length,'fit a plan today'],[w.filter(x=>hs.some(h=>h.symbol===x.symbol)).length,'already own'],[D.asof.split(',')[0],'data date']]);
+ const opts=Object.values(S).filter(s=>!isW(s.symbol)).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<option value="${s.symbol}">${s.name}</option>`).join('');
+ let h=`<div class="tools"><select id="wsel" style="max-width:320px">${opts}</select><button class="btn g" onclick="addW(document.getElementById('wsel').value);draw()">+ Watch</button></div>`;
+ if(!w.length)h+=`<div class="empty">Nothing here yet. Tap <b>☆ Watch</b> on any stock. Stocks you buy are added here by themselves.</div>`;
+ else h+=`<div class="cards">${w.map(x=>{const s=S[x.symbol];
+  if(!s)return `<div class="card"><div class="ct"><div class="nm">${x.name}</div></div><div class="bt">No data - search it again.</div><div class="cf"><button class="btn r" onclick="toggleW('${x.symbol}')">Remove</button></div></div>`;
+  const f=fits(s),oi=hs.findIndex(y=>y.symbol===x.symbol),c=oi>=0?calc(hs[oi]):null,k=f.find(q=>q!=='y15')||(f[0]||'y1'),z=s[k]||s.y1;
+  const at=x.below&&s.price<=x.below,[stc,stt]=at?['win','At your buy price']:f.length?['ok','Fits: '+f.map(q=>HZ[q].t).join(', ')]:['warn','Wait - no plan fits today'];
+  const ch=x.addp?(s.price/x.addp-1)*100:null;
+  const own=c?`<div class="bt">You own <b>${c.q}</b> shares · avg ${inr(c.avg)} · <b class="${cl(c.pl)}">${pct(c.plp,1)}</b>${s.price<c.avg?' · below your average: buy again only if the business is still strong':''}</div>`:'';
+  const plan=k==='y15'?`<div class="lv"><div class="buy"><span>Now</span><b>${inr(s.price)}</b></div><div class="tg"><span>10-15Y</span><b>${z.growth??'-'}%/yr</b><small>guess</small></div><div class="tg"><span>Risk</span><b style="color:${RC(s.risk?.level)}">${s.risk?.level??'-'}</b></div></div>`
+   :`<div class="lv"><div class="buy"><span>Now</span><b>${inr(s.price)}</b></div><div class="sl"><span>Stop loss</span><b>${inr(z.sl)}</b><small>${HZ[k].t}</small></div><div class="tg"><span>Target</span><b>${inr(z.target)}</b><small>+${z.gain??'-'}%</small></div></div>`;
+  return `<div class="card"><div class="ct"><div><div class="nm" onclick="openS('${s.symbol}')">${s.name}</div><div class="sub">${badges(s)} ${s.symbol} · since ${x.added}: <b class="${cl(ch)}">${ch==null?'-':pct(ch,1)}</b></div></div>
+  <div style="text-align:right"><span class="st ${stc}">${stt}</span><div class="sub" style="margin-top:6px">Risk ${riskB(s)}</div></div></div>
+  ${own}${plan}
+  <div class="bt">Buy below ₹ <input type="number" step="0.05" value="${x.below??''}" placeholder="your price" style="width:110px;padding:5px 8px;border:1px solid #dfe5e2;border-radius:8px" onchange="setBelow('${s.symbol}',this.value)"> <small>(shows "At your buy price" when reached)</small></div>
+  <div class="cf">${c?`<button class="btn g grow" onclick="buyForm('${s.symbol}','${hs[oi].horizon}',${oi})">+ Buy again</button>`:`<button class="btn g grow" onclick="buyForm('${s.symbol}','${k}')">I bought this</button>`}<button class="btn o" onclick="openS('${s.symbol}')">Details</button><button class="btn r" onclick="toggleW('${s.symbol}')">Remove</button></div></div>`}).join('')}</div>`;
+ document.getElementById('main').innerHTML=h+note()}
+function buyForm(sym,k,idx){
+ const s=S[sym],z=s[k],ex=idx!=null?H()[idx]:null;
+ document.getElementById('dlg').innerHTML=`<div class="mh"><div><b style="font-size:18px">${ex?'Add more: ':'I bought: '}${s.name}</b><div class="sub">${s.symbol} · price now ${inr(s.price)}</div></div><button class="x" onclick="dlg.close()">×</button></div>
+ <div class="mb"><div class="form">
+ <div><label>Buy date</label><input id="fd" type="date" value="${today()}"></div>
+ <div><label>Quantity (shares)</label><input id="fq" type="number" min="1" step="1" placeholder="e.g. 10"></div>
+ <div><label>Price paid (₹ per share)</label><input id="fp" type="number" step="0.05" value="${s.price}"></div>
+ <div><label>Plan</label><select id="fh" ${ex?'disabled':''}>${Object.entries(HZ).map(([kk,h])=>`<option value="${kk}" ${kk===(ex?ex.horizon:k)?'selected':''}>${h.t}</option>`).join('')}</select></div>
+ ${ex?'':`<div><label>Stop loss (₹)</label><input id="fs" type="number" step="0.05" value="${s[k].sl??''}"></div><div><label>Target (₹)</label><input id="ft" type="number" step="0.05" value="${s[k].target??''}"></div>`}
+ <div class="full"><button class="btn g" style="width:100%" onclick="saveBuy('${sym}',${idx??'null'})">Save to portfolio</button></div></div>
+ ${ex?'<p class="sub" style="margin-top:10px">Tip: add more only if price is above your stop loss and the business is still strong.</p>':''}</div>`;
+ const fh=document.getElementById('fh');if(!ex)fh.onchange=()=>{const z=s[fh.value]||{};document.getElementById('fs').value=z.sl??'';document.getElementById('ft').value=z.target??''};
+ dlg.showModal()}
+function saveBuy(sym,idx){
+ const q=+document.getElementById('fq').value,p=+document.getElementById('fp').value,d=document.getElementById('fd').value;
+ if(!(q>0&&p>0)){toast('Enter quantity and price');return}
+ const hs=H(),lot={date:d,qty:q,price:p};
+ let i=idx!=null?idx:hs.findIndex(h=>h.symbol===sym);
+ if(i>=0&&hs[i]){hs[i].lots.push(lot);toast('Added to '+hs[i].name)}
+ else{const k=document.getElementById('fh').value;hs.push({symbol:sym,name:S[sym].name,horizon:k,sl:+document.getElementById('fs').value||null,target:+document.getElementById('ft').value||null,lots:[lot],after:[]});toast('Saved '+S[sym].name)}
+ hs.sort((a,b)=>a.name.localeCompare(b.name));setH(hs);addW(sym,true);dlg.close();tab='port';draw()}
+function editPlan(i){const hs=H(),x=hs[i];
+ document.getElementById('dlg').innerHTML=`<div class="mh"><b style="font-size:18px">Edit plan: ${x.name}</b><button class="x" onclick="dlg.close()">×</button></div><div class="mb"><div class="form">
+ <div><label>Stop loss (₹)</label><input id="es" type="number" value="${x.sl??''}"></div><div><label>Target (₹)</label><input id="et" type="number" value="${x.target??''}"></div>
+ <div class="full sub">Rule: you may raise the stop loss as price rises (lock profit). Never lower it.</div>
+ <div class="full"><button class="btn g" style="width:100%" id="esave">Save</button></div></div></div>`;
+ document.getElementById('esave').onclick=()=>{const ns=+document.getElementById('es').value||null;if(x.sl&&ns&&ns<x.sl&&!confirm('This lowers your stop loss. Are you sure?'))return;x.sl=ns;x.target=+document.getElementById('et').value||null;setH(hs);dlg.close();draw()};dlg.showModal()}
+function tickAfter(i,j,el){const hs=H();let a=hs[i].after||[];a=el.checked?[...new Set([...a,j])]:a.filter(x=>x!==j);hs[i].after=a;setH(hs);draw()}
+function delLot(i,j){if(!confirm('Delete this buy entry?'))return;const hs=H();hs[i].lots.splice(j,1);if(!hs[i].lots.length)hs.splice(i,1);setH(hs);draw()}
+function delH(i){const hs=H();if(!confirm(`Remove ${hs[i].name} and all its buys?`))return;hs.splice(i,1);setH(hs);draw()}
+function exportH(){if(window.AndroidBridge){AndroidBridge.saveFile(`portfolio_backup_${today()}.json`,JSON.stringify(H(),null,1),'application/json');return}const b=new Blob([JSON.stringify(H(),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`portfolio_backup_${today()}.json`;a.click()}
+function importH(el){const f=el.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d))throw 0;setH(d);toast('Portfolio restored');draw()}catch(e){toast('Not a valid backup file')}})}
+/* ---------- all stocks ---------- */
+function gOK(s,g){if(g==='All')return true;if(g==='Multibagger fits')return !!(s.mb&&s.mb.score>=70&&['Midcap','Other'].includes(s.group));return s.group===g}
+function drawAll(){
+ hero(`All <b>stocks</b>`,`Every stock checked, A-Z. Scores out of 100 for each time frame; success % from the past test. Tap a row for full details.`,[[D.count,'stocks'],[D.skipped.length,'skipped (no data)']]);
+ document.getElementById('main').innerHTML=`<div class="tools"><input id="q" type="search" placeholder="Filter this list" style="max-width:300px"><div class="chips" id="chips"></div></div>
+ <div class="tbl"><table class="all"><thead><tr><th>Name</th><th>Price</th><th>Mcap ₹Cr</th><th>Risk</th><th>Multibagger</th><th>1Y score</th><th>1Y success</th><th>2Y score</th><th>2Y success</th><th>10-15Y score</th><th>ROE</th><th>PE</th><th>1Y return</th><th>10Y CAGR</th></tr></thead><tbody id="rows"></tbody></table></div>`+note();
+ const pill=v=>`<span class="pill ${v>=70?'h':''}">${v??'-'}</span>`;
+ const GR=['All','Nifty 50','Next 50','Midcap','Smallcap','Multibagger fits'],ch=document.getElementById('chips');let gsel='All';
+ ch.innerHTML=GR.map(g=>`<button class="chip ${g==='All'?'on':''}" data-g="${g}">${g} (${g==='All'?D.stocks.length:D.stocks.filter(s=>gOK(s,g)).length})</button>`).join('');
+ ch.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;gsel=b.dataset.g;[...ch.children].forEach(c=>c.classList.toggle('on',c===b));fill()};
+ const q=document.getElementById('q'),fill=()=>{const f=q.value.toLowerCase();document.getElementById('rows').innerHTML=D.stocks.filter(s=>gOK(s,gsel)&&(s.name+s.symbol).toLowerCase().includes(f)).map(s=>`<tr onclick="openS('${s.symbol}')"><td><b>${s.name}</b><br><small style="color:var(--mute)">${badges(s)} ${s.symbol}</small></td><td>${inr(s.price)}</td><td>${s.mcap_cr?Number(s.mcap_cr).toLocaleString('en-IN'):'-'}</td><td>${riskB(s)}</td><td>${pill(s.mb?.score)}</td><td>${pill(s.y1.score)}</td><td>${s.y1.bt?s.y1.bt.success+'%':'-'}</td><td>${pill(s.y2.score)}</td><td>${s.y2.bt?s.y2.bt.success+'%':'-'}</td><td>${pill(s.y15.score)}</td><td>${pct(s.f.roe)}</td><td>${s.f.pe??'-'}</td><td class="${cl(s.t.r12)}">${pct(s.t.r12,1)}</td><td class="${cl(s.h.c10)}">${pct(s.h.c10)}</td></tr>`).join('')};
+ q.oninput=fill;fill()}
+/* ---------- guide ---------- */
+function drawGuide(){
+ hero(`How to <b>use this</b>`,`Simple rules for each time frame. Read once before your first buy.`,[]);
+ const g=(t,items,dark)=>`<div class="gcard ${dark?'dark':''}"><h3>${t}</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`;
+ document.getElementById('main').innerHTML=`<div class="gcards">
+ ${g('What the numbers mean',['<b>Score</b> (0-100): mix of chart trend, company health, 15-year history, news tone and analyst view.','<b>Success %</b>: the same buy plan tested on this stock in the past. Higher is better, but the past is not a promise.','<b>Reward/Risk</b>: how much you can gain for every ₹1 you risk. Picks need at least 1.5.'],true)}
+ ${g('1 Year plan',['Buy at the shown price (or in 2 parts).','Put the stop loss in your broker app the same day.','Sell at target, or at stop loss - no waiting and hoping.','You may raise the stop loss as price rises. Never lower it.'])}
+ ${g('2 Year plan',['Same as 1 year, with a wider stop loss.','Check quarterly results; exit early if profits fall two quarters in a row.','Add more only while price is above the stop loss.'])}
+ ${g('Risk factor',['Score 0-100 from: yearly swing, worst past fall, company size, debt, commodity sector.','Low (under 35): steadier. Medium (35-59). High (60+): big swings - small amounts only.','Picks with lower risk get a small ranking bonus.'])}
+ ${g('Small Cap ideas',['Best 2 small companies by business numbers, trend and past success.','Same 3-year plan as multibagger, wide stop loss.','Keep each under 3-5% of your money.'])}
+ ${g('Multibagger ideas',['Fast-growing mid-caps: sales & profit growing 20%+, high ROE, low debt.','Higher risk: keep each one under 5% of your money.','Use the stop loss. Small companies can fall 40-50% in bad years.','Hold ~3 years; check every quarterly result.'])}
+ ${g('10-15 Year plan',['Buy in parts every month or on big market dips.','No price stop loss - watch the business: ROE, debt, profit growth.','Sell only if the business story breaks, not because of news noise.'])}
+ ${g('Always do',['Keep each stock under 10-15% of your money.','Keep an emergency fund before investing.','Back up your portfolio (My Portfolio → Backup).','Before you invest: tap Get up to date, then check your Watchlist.'])}
+ ${g("Never do",['Borrow money to buy shares.','Buy because of tips or WhatsApp messages.','Average down a stock that broke its stop loss.','Put money you need within 1-2 years into the 10-15 year plan.'],true)}
+ </div>`+note()}
+/* ---------- details modal ---------- */
+function kv(o){return `<div class="kv">${o.map(([a,b,c])=>`<div><span>${a}</span><b class="${c||''}">${b}</b></div>`).join('')}</div>`}
+function verdict(s){
+ const r=[],sc=s.scores,ok=(c,why)=>c?['ok','Fits']:['bad',why];
+ const s1=s.y1.bt?.success??0,s2=s.y2.bt?.success??0,s3=s.y15.bt?.success??0;
+ r.push(['1 Year',...ok((s.y1.rr||0)>=1.5&&sc.tech>=66&&s1>=55,sc.tech<66?'Not in uptrend now':s1<55?`Past success only ${s1}%`:'Reward too small vs risk')]);
+ r.push(['2 Years',...ok((s.y2.rr||0)>=1.5&&sc.fund>=50&&s2>=55,sc.fund<50?'Company numbers weak':s2<55?`Past success only ${s2}%`:'Reward too small vs risk')]);
+ if(s.mb){const m=s.mb,sm=m.bt?.success??0;r.push(['Multibagger',...ok(m.score>=70&&['Midcap','Other'].includes(s.group)&&(m.rr||0)>=1.5&&sm>=55,['Nifty 50','Next 50'].includes(s.group)?'Large company (Top 100) - less room to multiply':s.group==='Smallcap'?'Small cap - see Small Cap group':m.score<70?'Growth / quality not high enough':sm<55?`Past success only ${sm}%`:'Reward too small vs risk')])}
+ if(s.group==='Smallcap'&&s.sc){const m=s.sc,sm=m.bt?.success??0;r.push(['Small Cap',...ok(sc.fund>=50&&(m.rr||0)>=1.5&&sm>=55,sc.fund<50?'Company numbers weak':sm<55?`Past success only ${sm}%`:'Reward too small vs risk')])}
+ r.push(['10-15 Years',...ok(sc.fund>=58&&s.h.c10!=null&&s3>=55,s.h.c10==null?'Less than 10 years of history':sc.fund<58?'Company numbers not strong enough':`Past 5-yr success only ${s3}%`)]);
+ return `${s.risk?`<h4>Risk factor</h4><div class="kv"><div><span>Risk</span>${riskB(s)}</div><div><span>Why</span><b>${s.risk.why.join(' · ')}</b></div></div>`:''}<h4>Does it fit a plan today?</h4><div class="kv">${r.map(([h,c,t])=>`<div><span>${h}</span><b class="${c==='ok'?'pos':'neg'}">${c==='ok'?'✓ ':'✗ '}${t}</b></div>`).join('')}</div>`}
+function openS(sym){const s=S[sym],b1=s.y1.bt||{},b2=s.y2.bt||{},b3=s.y15.bt||{};
+ document.getElementById('dlg').innerHTML=`<div class="mh"><div><b style="font-size:19px">${s.name}</b><div class="sub">${badges(s)} ${s.symbol} · ${s.sector} · ${inr(s.price)}${s.mcap_cr?` · ₹${Number(s.mcap_cr).toLocaleString('en-IN')} Cr`:''}</div></div><button class="x" onclick="dlg.close()">×</button></div>
+ <div class="mb">${verdict(s)}<h4>Plans if you buy today</h4>${kv([['1Y SL / Target',`${inr(s.y1.sl)} / ${inr(s.y1.target)}`],['1Y success',b1.success!=null?b1.success+'%':'-'],['2Y SL / Target',`${inr(s.y2.sl)} / ${inr(s.y2.target)}`],['2Y success',b2.success!=null?b2.success+'%':'-'],['10Y / 15Y guess',`${inr(s.y15.t10)} / ${inr(s.y15.t15)}`],['5y holds beat 8%',b3.success!=null?b3.success+'%':'-']])}
+ <div class="why" style="padding:0;margin-bottom:14px"><h4>Why buy</h4><ul>${s.hints.why.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+ <h4>Company numbers</h4>${kv([['ROE',pct(s.f.roe)],['Debt / Equity',s.f.de??'-'],['Profit growth',pct(s.f.eg,1),cl(s.f.eg)],['Sales growth',pct(s.f.rg,1),cl(s.f.rg)],['Profit margin',pct(s.f.pm)],['PE',s.f.pe??'-'],['Price / Book',s.f.pb??'-'],['Dividend yield',s.f.dy==null?'-':s.f.dy+'%'],['Analyst target',s.f.analyst_target?`${inr(s.f.analyst_target)} (${pct(s.f.upside,1)})`:'-']])}
+ <h4>Chart</h4>${kv([['50-day avg',inr(s.t.d50)],['200-day avg',inr(s.t.d200)],['52-week high',inr(s.t.hi52)],['RSI (14)',s.t.rsi],['6-month',pct(s.t.r6,1),cl(s.t.r6)],['1-year',pct(s.t.r12,1),cl(s.t.r12)]])}
+ <h4>History (${s.h.years} yrs)</h4>${kv([['5y CAGR',pct(s.h.c5),cl(s.h.c5)],['10y CAGR',pct(s.h.c10),cl(s.h.c10)],['Up after 1y',pct(s.h.win1)],['Up after 2y',pct(s.h.win2)],['Worst fall',pct(s.h.maxdd),'neg'],['Yearly swing',pct(s.h.vol)]])}
+ <div class="news"><h4>Latest news</h4>${s.news.length?s.news.map(n=>`<a href="${n.url}" target="_blank" rel="noopener">${n.tone>0?'🟢':n.tone<0?'🔴':'⚪'} ${n.title}<br><small>${n.source} · ${n.date}</small></a>`).join(''):'<p class="sub">No recent news found.</p>'}</div>
+ <div class="cf" style="padding:16px 0 0"><button class="btn g grow" onclick="buyForm('${s.symbol}','y1')">I bought this</button>${wBtn(s.symbol)}</div></div>`;
+ dlg.showModal()}
+document.getElementById('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
+/* ---------- search + refresh (needs server.py) ---------- */
+LS.get('sp_extra',[]).forEach(x=>{if(!S[x.symbol])S[x.symbol]=x});   // stocks found by search earlier
+(function(){const el=document.getElementById('sdate'),m=D.asof.match(/^(\d+) (\w+) (\d+)/);
+ const d=m?new Date(`${m[2]} ${m[1]}, ${m[3]}`):null,age=d?Math.floor((Date.now()-d)/864e5):0;
+ el.textContent=`Data: ${D.asof}${age>=1?` (${age} day${age>1?'s':''} old)`:''}`;el.classList.toggle('old',age>=1)})();
+const sq=document.getElementById('sq'),sugg=document.getElementById('sugg');let sel=-1;
+function matches(){const f=sq.value.trim().toLowerCase();if(!f)return[];return Object.values(S).filter(s=>(s.name+' '+s.symbol).toLowerCase().includes(f)).slice(0,6)}
+function showSugg(){const m=matches();sel=-1;sugg.innerHTML=m.map(s=>`<div onmousedown="pickSugg('${s.symbol}')"><span><b>${s.name}</b> <small>NSE: ${s.symbol}</small></span><small>${inr(s.price)}</small></div>`).join('')+(sq.value.trim()?`<div onmousedown="searchStock()"><span>🔎 Search all NSE for "<b>${sq.value.trim().replace(/</g,'')}</b>" (fresh data)</span></div>`:'')}
+function pickSugg(sym){sugg.innerHTML='';sq.value='';openS(sym)}
+sq.oninput=showSugg;sq.onblur=()=>setTimeout(()=>sugg.innerHTML='',150);
+sq.onkeydown=e=>{const it=[...sugg.children];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((d,i)=>d.classList.toggle('on',i===sel))}
+ else if(e.key==='Enter'){e.preventDefault();if(sel>=0)it[sel].dispatchEvent(new Event('mousedown'));else searchStock()}};
+async function searchStock(){
+ const q=sq.value.trim();if(!q){sq.focus();return}sugg.innerHTML='';
+ if(APP){const f=q.toLowerCase(),m=Object.values(S).find(s=>s.symbol.toLowerCase()===f)||Object.values(S).find(s=>(s.name+' '+s.symbol).toLowerCase().includes(f));
+  if(m){sq.value='';openS(m.symbol)}else toast('Not in the '+D.count+' stocks. Search all NSE works on the laptop.');return}
+toast('Getting fresh data for '+q+' ...');
+ try{const r=await fetch('/api/stock?q='+encodeURIComponent(q)),x=await r.json();if(x.error){toast(x.error);return}
+  x.searched=new Date().toLocaleString('en-IN');S[x.symbol]=x;
+  const ex=LS.get('sp_extra',[]).filter(e=>e.symbol!==x.symbol);if(!D.stocks.some(s=>s.symbol===x.symbol)){ex.push(x);LS.set('sp_extra',ex.slice(-30))}
+  sq.value='';openS(x.symbol)}
+ catch(e){toast('Search needs the server - open the page with Open_Stock_Picker.bat')}}
+async function refreshAll(){
+ if(APP){const b=document.getElementById('rbtn');b.disabled=true;toast('Checking for new data...');
+  try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
+   if((d.ts||0)>(D.ts||0)){localStorage.setItem('sp_data',JSON.stringify(d));toast('Updated to '+d.asof+' - reloading');setTimeout(()=>location.reload(),700)}
+   else{toast('Already up to date ('+D.asof+'). New data comes every weekday evening.');b.disabled=false}}
+  catch(e){toast('No internet or data not ready - showing '+D.asof);b.disabled=false}return}
+ if(!confirm('Get all '+D.count+' stocks up to date now? Takes about 10 minutes.'))return;
+ try{await fetch('/api/refresh',{method:'POST'})}catch(e){toast('Refresh needs the server - open the page with Open_Stock_Picker.bat');return}
+ const b=document.getElementById('rbtn'),pg=document.getElementById('prog');b.disabled=true;pg.hidden=false;
+ const t=setInterval(async()=>{try{const p=await (await fetch('/api/progress')).json();
+  document.getElementById('pfill').style.width=(p.pct||0)+'%';document.getElementById('ptxt').textContent=`${p.pct||0}%  ${p.msg||''}`;
+  if(!p.running){clearInterval(t);if(p.error){toast('Refresh failed: '+p.error);b.disabled=false}else{toast('Updating watchlist / portfolio stocks...');await updExtras();toast('Done - reloading');setTimeout(()=>location.reload(),600)}}}catch(e){}},1200)}
+async function updExtras(){   // searched stocks you watch or own are not in the main list: fetch them fresh
+ const want=new Set([...W().map(x=>x.symbol),...H().map(x=>x.symbol)]),ex=LS.get('sp_extra',[]);
+ for(const e of ex)if(want.has(e.symbol)){try{const r=await fetch('/api/stock?q='+encodeURIComponent(e.symbol));if(r.ok){const x=await r.json();if(!x.error){x.searched=new Date().toLocaleString('en-IN');Object.assign(e,x)}}}catch(err){}}
+ LS.set('sp_extra',ex)}
+draw();
+</script>
+</body>
+</html>

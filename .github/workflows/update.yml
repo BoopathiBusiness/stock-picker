@@ -1,0 +1,28 @@
+name: Update stock data
+# Runs the picker on GitHub every weekday evening (after NSE close) and publishes data.json
+# on the "data" branch. The phone app's "Get up to date" button reads that file.
+on:
+  schedule:
+    - cron: "47 11 * * 1-5"   # 16:47 IST, Mon-Fri
+  workflow_dispatch: {}        # "Run workflow" button on GitHub
+permissions:
+  contents: write
+concurrency: update-data
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python picker.py
+      - name: Publish data.json to the data branch (one commit, no history)
+        run: |
+          mkdir out && cp site/data.json out/ && cd out
+          git init -q -b data
+          git add data.json
+          git -c user.name="stock-picker-bot" -c user.email="actions@users.noreply.github.com" commit -q -m "Data $(date -u +%F)"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data

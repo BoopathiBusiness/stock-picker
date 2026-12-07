@@ -1,0 +1,10 @@
+# Only these files go to GitHub (no portfolio, no keys, no cache).
+*
+!.gitignore
+!picker.py
+!universe.csv
+!template.html
+!requirements.txt
+!README.md
+!.github/
+!.github/**
