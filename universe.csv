@@ -1,264 +1,501 @@
 symbol,name,group
+360ONE,360 ONE WAM,Midcap
+AADHARHFC,Aadhar Housing Finance,Smallcap
 AARTIIND,Aarti Industries,Smallcap
+AAVAS,Aavas Financiers,Smallcap
 ABB,ABB India,Next 50
-ACC,ACC,Midcap
+ABBOTINDIA,Abbott India,Midcap
+ACC,ACC,Smallcap
+ACMESOLAR,ACME Solar Holdings,Smallcap
+ACE,Action Construction Equipment,Smallcap
+ACUTAAS,Acutaas Chemicals,Smallcap
 ADANIENSOL,Adani Energy Solutions,Next 50
 ADANIENT,Adani Enterprises,Nifty 50
-ADANIGREEN,Adani Green,Next 50
-ADANIPORTS,Adani Ports,Nifty 50
+ADANIGREEN,Adani Green Energy,Next 50
+ADANIPORTS,Adani Ports and Special Economic Zone,Nifty 50
 ADANIPOWER,Adani Power,Next 50
+ATGL,Adani Total Gas,Midcap
 ABCAPITAL,Aditya Birla Capital,Midcap
-AFFLE,Affle India,Smallcap
-ALKEM,Alkem Labs,Midcap
-AMBER,Amber Enterprises,Smallcap
+ABREL,Aditya Birla Real Estate,Smallcap
+ABSLAMC,Aditya Birla Sun Life AMC,Smallcap
+CPPLUS,Aditya Infotech,Smallcap
+AEGISLOG,Aegis Logistics,Smallcap
+AEGISVOPAK,Aegis Vopak Terminals,Smallcap
+AETHER,Aether Industries,Smallcap
+AFCONS,Afcons Infrastructure,Smallcap
+AFFLE,Affle 3i,Smallcap
+AIAENG,AIA Engineering,Midcap
+AJANTPHARM,Ajanta Pharmaceuticals,Midcap
+ALKEM,Alkem Laboratories,Midcap
+ABDL,Allied Blenders and Distillers,Smallcap
+ARE&M,Amara Raja Energy & Mobility,Smallcap
+AMBER,Amber Enterprises India,Smallcap
 AMBUJACEM,Ambuja Cements,Next 50
 ANANDRATHI,Anand Rathi Wealth,Smallcap
+ANANTRAJ,Anant Raj,Smallcap
 ANGELONE,Angel One,Smallcap
-APARINDS,Apar Industries,Smallcap
+ANTHEM,Anthem Biosciences,Midcap
+ANURAS,Anupam Rasayan India,Smallcap
+APARINDS,Apar Industries,Midcap
 APLAPOLLO,APL Apollo Tubes,Midcap
-APOLLOHOSP,Apollo Hospitals,Nifty 50
-APOLLOTYRE,Apollo Tyres,Midcap
+APOLLOHOSP,Apollo Hospitals Enterprise,Nifty 50
+APOLLOTYRE,Apollo Tyres,Smallcap
+APTUS,Aptus Value Housing Finance India,Smallcap
+ASAHIINDIA,Asahi India Glass,Smallcap
 ASHOKLEY,Ashok Leyland,Midcap
 ASIANPAINT,Asian Paints,Nifty 50
-ASTERDM,Aster DM Healthcare,Smallcap
+ASTERDM,Aster DM Quality Care,Midcap
 ASTRAL,Astral,Midcap
+ATHERENERG,Ather Energy,Smallcap
+ATUL,Atul,Smallcap
 AUBANK,AU Small Finance Bank,Midcap
 AUROPHARMA,Aurobindo Pharma,Midcap
-DMART,Avenue Supermarts (DMart),Next 50
+AIIL,Authum Investment & Infrastructure,Midcap
+AVANTIFEED,Avanti Feeds,Smallcap
+DMART,Avenue Supermarts,Next 50
+AWL,AWL Agri Business,Smallcap
 AXISBANK,Axis Bank,Nifty 50
+AZAD,Azad Engineering,Smallcap
+BAGMANE,Bagmane Prime Office REIT,Smallcap
 BAJAJ-AUTO,Bajaj Auto,Nifty 50
 BAJFINANCE,Bajaj Finance,Nifty 50
 BAJAJFINSV,Bajaj Finserv,Nifty 50
-BAJAJHLDNG,Bajaj Holdings,Next 50
+BAJAJHLDNG,Bajaj Holdings & Investment,Next 50
+BAJAJHFL,Bajaj Housing Finance,Midcap
 BALKRISIND,Balkrishna Industries,Midcap
+BALRAMCHIN,Balrampur Chini Mills,Smallcap
+BANDHANBNK,Bandhan Bank,Smallcap
 BANKBARODA,Bank of Baroda,Next 50
 BANKINDIA,Bank of India,Midcap
+MAHABANK,Bank of Maharashtra,Midcap
 BATAINDIA,Bata India,Smallcap
+BELRISE,Belrise Industries,Smallcap
 BEML,BEML,Smallcap
+BERGEPAINT,Berger Paints India,Midcap
+BHARATCOAL,Bharat Coking Coal,Smallcap
 BDL,Bharat Dynamics,Midcap
 BEL,Bharat Electronics,Nifty 50
 BHARATFORG,Bharat Forge,Midcap
+BHEL,Bharat Heavy Electricals,Midcap
+BPCL,Bharat Petroleum Corporation,Next 50
 BHARTIARTL,Bharti Airtel,Nifty 50
-BHEL,BHEL,Midcap
+BHARTIHEXA,Bharti Hexacom,Midcap
+GROWW,Billionbrains Garage Ventures,Midcap
 BIOCON,Biocon,Midcap
 BSOFT,Birlasoft,Smallcap
-BLUESTARCO,Blue Star,Smallcap
+BBOX,Black Box,Smallcap
+BLS,BLS International Services,Smallcap
+BLUESTARCO,Blue Star,Midcap
 BOSCHLTD,Bosch,Next 50
-BPCL,BPCL,Next 50
+FIRSTCRY,Brainbees Solutions,Smallcap
 BRIGADE,Brigade Enterprises,Smallcap
-BRITANNIA,Britannia,Next 50
-BSE,BSE Ltd,Midcap
+BRITANNIA,Britannia Industries,Next 50
+BIRET,Brookfield India Real Estate Trust,Smallcap
+BSE,BSE,Nifty 50
+CANFINHOME,Can Fin Homes,Smallcap
 CANBK,Canara Bank,Next 50
+CANHLIFE,Canara HSBC Life Insurance Company,Smallcap
+CAPLIPOINT,Caplin Point Laboratories,Smallcap
+CGCL,Capri Global Capital,Smallcap
+CARBORUNIV,Carborundum Universal,Smallcap
+CARTRADE,Cartrade Tech,Smallcap
 CASTROLIND,Castrol India,Smallcap
-CDSL,Central Depository Services,Smallcap
-CENTURYPLY,Century Plyboards,Smallcap
-CERA,Cera Sanitaryware,Smallcap
+CCL,CCL Products (I),Smallcap
+CEATLTD,Ceat,Smallcap
+CEMPRO,Cemindia Projects,Smallcap
+CENTRALBK,Central Bank of India,Smallcap
+CDSL,Central Depository Services (India),Smallcap
+CMPDI,Central Mine Planning & Design Institute,Smallcap
 CESC,CESC,Smallcap
-CGPOWER,CG Power,Next 50
-CHALET,Chalet Hotels,Smallcap
-CHAMBLFERT,Chambal Fertilisers,Smallcap
-CHOLAFIN,Cholamandalam Finance,Next 50
+CGPOWER,CG Power and Industrial Solutions,Next 50
+CHAMBLFERT,Chambal Fertilizers & Chemicals,Smallcap
+CHENNPETRO,Chennai Petroleum Corporation,Smallcap
+CHOICEIN,Choice International,Smallcap
+CHOLAHLDNG,Cholamandalam Financial Holdings,Smallcap
+CHOLAFIN,Cholamandalam Investment and Finance Company,Next 50
+CIEINDIA,CIE Automotive India,Smallcap
 CIPLA,Cipla,Nifty 50
+CUB,City Union Bank,Smallcap
+CLEANMAX,Clean Max Enviro Energy Solutions,Smallcap
+CLEAN,Clean Science and Technology,Smallcap
 COALINDIA,Coal India,Nifty 50
 COCHINSHIP,Cochin Shipyard,Midcap
 COFORGE,Coforge,Midcap
-COLPAL,Colgate Palmolive,Midcap
+COHANCE,Cohance Lifesciences,Smallcap
+COLPAL,Colgate Palmolive (India),Midcap
 CAMS,Computer Age Management Services,Smallcap
-CONCOR,Container Corp,Midcap
+CONCORDBIO,Concord Biotech,Smallcap
+CONCOR,Container Corporation of India,Midcap
+COROMANDEL,Coromandel International,Midcap
+CRAFTSMAN,Craftsman Automation,Smallcap
 CREDITACC,CreditAccess Grameen,Smallcap
-CROMPTON,Crompton Greaves Consumer,Smallcap
-CUMMINSIND,Cummins India,Midcap
+CRISIL,CRISIL,Midcap
+CROMPTON,Crompton Greaves Consumer Electricals,Smallcap
+CUMMINSIND,Cummins India,Next 50
+CUPID,Cupid,Smallcap
 CYIENT,Cyient,Smallcap
-DABUR,Dabur,Next 50
+DABUR,Dabur India,Midcap
 DALBHARAT,Dalmia Bharat,Midcap
-DATAPATTNS,Data Patterns,Smallcap
-DELHIVERY,Delhivery,Midcap
-DIVISLAB,Divis Labs,Next 50
-DIXON,Dixon Technologies,Midcap
+DATAPATTNS,Data Patterns (India),Smallcap
+DEEPAKFERT,Deepak Fertilisers & Petrochemicals Corp.,Smallcap
+DEEPAKNTR,Deepak Nitrite,Smallcap
+DELHIVERY,Delhivery,Smallcap
+DEVYANI,Devyani International,Smallcap
+DIVISLAB,Divi's Laboratories,Next 50
+DIXON,Dixon Technologies (India),Midcap
 DLF,DLF,Next 50
-LALPATHLAB,Dr Lal PathLabs,Smallcap
-DRREDDY,Dr Reddys Labs,Nifty 50
+DOMS,DOMS Industries,Smallcap
+LALPATHLAB,Dr. Lal Path Labs,Smallcap
+DRREDDY,Dr. Reddy's Laboratories,Nifty 50
+EIDPARRY,E.I.D. Parry (India),Smallcap
+ECLERX,eClerx Services,Smallcap
 EICHERMOT,Eicher Motors,Nifty 50
+EIHOTEL,EIH,Smallcap
+ELECON,Elecon Engineering Co.,Smallcap
 ELGIEQUIP,Elgi Equipments,Smallcap
 EMAMILTD,Emami,Smallcap
+EMBASSY,EMBASSY OFFICE PARKS REIT,Midcap
+EMCURE,Emcure Pharmaceuticals,Smallcap
+EMMVEE,Emmvee Photovoltaic Power,Smallcap
+ENDURANCE,Endurance Technologies,Midcap
 ENGINERSIN,Engineers India,Smallcap
 ESCORTS,Escorts Kubota,Midcap
-ETERNAL,Eternal (Zomato),Nifty 50
+ETERNAL,Eternal,Nifty 50
 EXIDEIND,Exide Industries,Midcap
 FEDERALBNK,Federal Bank,Midcap
+FACT,Fertilisers and Chemicals Travancore,Midcap
 FINCABLES,Finolex Cables,Smallcap
+FSL,Firstsource Solutions,Smallcap
 FIVESTAR,Five-Star Business Finance,Smallcap
+FORCEMOT,Force Motors,Smallcap
 FORTIS,Fortis Healthcare,Midcap
-NYKAA,FSN E-Commerce (Nykaa),Midcap
-GAIL,GAIL,Next 50
-GRSE,Garden Reach Shipbuilders,Smallcap
-GLENMARK,Glenmark Pharma,Midcap
+FRACTAL,Fractal Analytics,Smallcap
+NYKAA,FSN E-Commerce Ventures,Midcap
+GABRIEL,Gabriel India,Smallcap
+GAIL,GAIL (India),Next 50
+GALLANTT,Gallantt Ispat,Smallcap
+GRSE,Garden Reach Shipbuilders & Engineers,Smallcap
+GVT&D,GE Vernova T&D India,Midcap
+GICRE,General Insurance Corporation of India,Midcap
+GILLETTE,Gillette India,Smallcap
+GLAND,Gland Pharma,Smallcap
+GLAXO,Glaxosmithkline Pharmaceuticals,Midcap
+GLENMARK,Glenmark Pharmaceuticals,Midcap
+MEDANTA,Global Health,Midcap
 GMRAIRPORT,GMR Airports,Midcap
-GODREJCP,Godrej Consumer,Next 50
+GPIL,Godawari Power & Ispat,Smallcap
+GODFRYPHLP,Godfrey Phillips India,Midcap
+GODREJCP,Godrej Consumer Products,Next 50
+GODREJIND,Godrej Industries,Midcap
 GODREJPROP,Godrej Properties,Midcap
 GRANULES,Granules India,Smallcap
 GRAPHITE,Graphite India,Smallcap
-GRASIM,Grasim,Nifty 50
-GESHIP,Great Eastern Shipping,Smallcap
-GSPL,Gujarat State Petronet,Smallcap
-HAVELLS,Havells,Next 50
-HCLTECH,HCL Tech,Nifty 50
-HDFCAMC,HDFC AMC,Midcap
+GRASIM,Grasim Industries,Nifty 50
+GRAVITA,Gravita India,Smallcap
+GESHIP,Great Eastern Shipping Co.,Smallcap
+FLUOROCHEM,Gujarat Fluorochemicals,Midcap
+GMDCLTD,Gujarat Mineral Development Corporation,Smallcap
+HAVELLS,Havells India,Midcap
+HBLENGINE,HBL Engineering,Smallcap
+HCLTECH,HCL Technologies,Nifty 50
+HDBFS,HDB Financial Services,Midcap
+HDFCAMC,HDFC Asset Management Company,Next 50
 HDFCBANK,HDFC Bank,Nifty 50
-HDFCLIFE,HDFC Life,Nifty 50
-HEROMOTOCO,Hero MotoCorp,Nifty 50
+HDFCLIFE,HDFC Life Insurance Company,Nifty 50
+HEGAM,HEG Advanced Materials,Smallcap
+HEROMOTOCO,Hero MotoCorp,Midcap
+HEXT,Hexaware Technologies,Midcap
 HFCL,HFCL,Smallcap
-HINDALCO,Hindalco,Nifty 50
+HSCL,Himadri Speciality Chemical,Smallcap
+HINDALCO,Hindalco Industries,Nifty 50
 HAL,Hindustan Aeronautics,Next 50
-HINDCOPPER,Hindustan Copper,Smallcap
+HINDCOPPER,Hindustan Copper,Midcap
+HINDPETRO,Hindustan Petroleum Corporation,Midcap
 HINDUNILVR,Hindustan Unilever,Nifty 50
 HINDZINC,Hindustan Zinc,Next 50
-HINDPETRO,HPCL,Midcap
-HUDCO,HUDCO,Midcap
+POWERINDIA,Hitachi Energy India,Next 50
+HOMEFIRST,Home First Finance Company India,Smallcap
+HONASA,Honasa Consumer,Smallcap
+HONAUT,Honeywell Automation India,Smallcap
+HUDCO,Housing & Urban Development Corporation,Midcap
+HYUNDAI,Hyundai Motor India,Next 50
 ICICIBANK,ICICI Bank,Nifty 50
-ICICIGI,ICICI Lombard,Next 50
-ICICIPRULI,ICICI Pru Life,Next 50
+ICICILIFE,ICICI Life Insurance,Midcap
+ICICIGI,ICICI Lombard General Insurance Company,Midcap
+ICICIAMC,ICICI Prudential Asset Management Company,Midcap
+IDBI,IDBI Bank,Smallcap
 IDFCFIRSTB,IDFC First Bank,Midcap
+IFCI,IFCI,Smallcap
+IIFL,IIFL Finance,Smallcap
+INDIACEM,India Cements,Smallcap
+INDIAMART,Indiamart Intermesh,Smallcap
 INDIANB,Indian Bank,Midcap
 IEX,Indian Energy Exchange,Smallcap
-INDHOTEL,Indian Hotels,Next 50
-IOC,Indian Oil,Next 50
+INDHOTEL,Indian Hotels Co.,Midcap
+IOC,Indian Oil Corporation,Next 50
+IOB,Indian Overseas Bank,Midcap
+IRCTC,Indian Railway Catering And Tourism Corporation,Midcap
+IRFC,Indian Railway Finance Corporation,Next 50
+IREDA,Indian Renewable Energy Development Agency,Midcap
+IGL,Indraprastha Gas,Smallcap
 INDUSTOWER,Indus Towers,Midcap
-INDUSINDBK,IndusInd Bank,Nifty 50
-NAUKRI,Info Edge (Naukri),Next 50
+INDUSINDBK,IndusInd Bank,Midcap
+NAUKRI,Info Edge (India),Midcap
 INFY,Infosys,Nifty 50
+INOXINDIA,INOX India,Smallcap
 INOXWIND,Inox Wind,Smallcap
 INTELLECT,Intellect Design Arena,Smallcap
-INDIGO,InterGlobe (IndiGo),Next 50
+INDIGO,InterGlobe Aviation,Nifty 50
+IGIL,International Gemological Institute,Smallcap
+IKS,Inventurus Knowledge Solutions,Smallcap
+IPCALAB,Ipca Laboratories,Midcap
+IRB,IRB Infrastructure Developers,Smallcap
 IRCON,IRCON International,Smallcap
-IRCTC,IRCTC,Midcap
-IREDA,IREDA,Midcap
-IRFC,IRFC,Next 50
 ITC,ITC,Nifty 50
-JBCHEPHARM,JB Chemicals,Smallcap
+ITCHOTELS,ITC Hotels,Midcap
+ITI,ITI,Smallcap
+JKCEMENT,J.K. Cement,Midcap
+JAINREC,Jain Resource Recycling,Smallcap
+JPPOWER,Jaiprakash Power Ventures,Smallcap
+J&KBANK,Jammu & Kashmir Bank,Smallcap
+JBMA,JBM Auto,Smallcap
+JINDALSAW,Jindal Saw,Smallcap
+JSL,Jindal Stainless,Midcap
 JINDALSTEL,Jindal Steel,Next 50
-JIOFIN,Jio Financial,Nifty 50
-JSWENERGY,JSW Energy,Next 50
+JIOFIN,Jio Financial Services,Nifty 50
+JKTYRE,JK Tyre & Industries,Smallcap
+JMFINANCIL,JM Financial,Smallcap
+JSWCEMENT,JSW Cement,Smallcap
+JSWENERGY,JSW Energy,Midcap
+JSWINFRA,JSW Infrastructure,Midcap
 JSWSTEEL,JSW Steel,Nifty 50
-JUBLFOOD,Jubilant FoodWorks,Midcap
+JUBLFOOD,Jubilant Foodworks,Midcap
+JUBLINGREA,Jubilant Ingrevia,Smallcap
 JWL,Jupiter Wagons,Smallcap
+JYOTICNC,Jyoti CNC Automation,Smallcap
+KPRMILL,K.P.R. Mill,Midcap
 KAJARIACER,Kajaria Ceramics,Smallcap
-KPIL,Kalpataru Projects,Smallcap
-KALYANKJIL,Kalyan Jewellers,Midcap
+KPIL,Kalpataru Projects International,Smallcap
+KALYANKJIL,Kalyan Jewellers India,Midcap
 KARURVYSYA,Karur Vysya Bank,Smallcap
-KAYNES,Kaynes Technology,Smallcap
-KEC,KEC International,Smallcap
+KAYNES,Kaynes Technology India,Smallcap
+KEC,Kec International,Smallcap
 KEI,KEI Industries,Midcap
-KFINTECH,KFin Technologies,Smallcap
-KOTAKBANK,Kotak Bank,Nifty 50
-KPITTECH,KPIT Technologies,Midcap
+KFINTECH,Kfin Technologies,Smallcap
+KIRLOSBROS,Kirloskar Brothers,Smallcap
+KIRLOSENG,Kirloskar Oil Eng,Smallcap
+KOTAKBANK,Kotak Mahindra Bank,Nifty 50
+KPITTECH,KPIT Technologies,Smallcap
+KIMS,Krishna Institute of Medical Sciences,Smallcap
+KSB,KSB,Smallcap
+LTF,L&T Finance,Midcap
+LTTS,L&T Technology Services,Midcap
 LT,Larsen & Toubro,Nifty 50
 LAURUSLABS,Laurus Labs,Midcap
-LICI,LIC,Next 50
+LEMONTREE,Lemon Tree Hotels,Smallcap
+LENSKART,Lenskart Solutions,Midcap
+LGEINDIA,LG Electronics India,Midcap
 LICHSGFIN,LIC Housing Finance,Midcap
-LODHA,Lodha Developers,Next 50
-LTIM,LTIMindtree,Next 50
+LICI,Life Insurance Corporation of India,Midcap
+LINDEINDIA,Linde India,Midcap
+LLOYDSME,Lloyds Metals And Energy,Midcap
+LODHA,Lodha Developers,Midcap
+LTFOODS,LT Foods,Smallcap
+LTM,LTM,Next 50
 LUPIN,Lupin,Midcap
-M&MFIN,M&M Financial,Midcap
+MGL,Mahanagar Gas,Smallcap
 M&M,Mahindra & Mahindra,Nifty 50
+M&MFIN,Mahindra & Mahindra Financial Services,Midcap
 MANAPPURAM,Manappuram Finance,Smallcap
+MRPL,Mangalore Refinery & Petrochemicals,Smallcap
 MANKIND,Mankind Pharma,Midcap
 MARICO,Marico,Midcap
-MARUTI,Maruti Suzuki,Nifty 50
-MFSL,Max Financial,Midcap
-MAXHEALTH,Max Healthcare,Midcap
-MAZDOCK,Mazagon Dock,Midcap
-MPHASIS,Mphasis,Midcap
+MARUTI,Maruti Suzuki India,Nifty 50
+MFSL,Max Financial Services,Midcap
+MAXHEALTH,Max Healthcare Institute,Nifty 50
+MAZDOCK,Mazagoan Dock Shipbuilders,Next 50
+MEESHO,Meesho,Midcap
+MINDACORP,Minda Corporation,Smallcap
+MMTC,MMTC,Smallcap
+MSUMI,Motherson Sumi Wiring India,Smallcap
+MOTILALOFS,Motilal Oswal Financial Services,Midcap
+MPHASIS,MphasiS,Midcap
 MRF,MRF,Midcap
-MCX,Multi Commodity Exchange,Smallcap
-MUTHOOTFIN,Muthoot Finance,Midcap
-NH,Narayana Hrudayalaya,Smallcap
-NATCOPHARM,Natco Pharma,Smallcap
-NAVINFLUOR,Navin Fluorine,Smallcap
-NBCC,NBCC India,Smallcap
+MTARTECH,MTAR Technologies,Smallcap
+MCX,Multi Commodity Exchange of India,Midcap
+MUTHOOTFIN,Muthoot Finance,Next 50
+NH,Narayana Hrudayalaya,Midcap
+NATCOPHARM,NATCO Pharma,Smallcap
+NATIONALUM,National Aluminium Co.,Midcap
+NAVA,Nava,Smallcap
+NAVINFLUOR,Navin Fluorine International,Smallcap
+NBCC,NBCC (India),Smallcap
 NCC,NCC,Smallcap
 NESTLEIND,Nestle India,Nifty 50
-NEWGEN,Newgen Software,Smallcap
+NETWEB,Netweb Technologies India,Smallcap
+NEULANDLAB,Neuland Laboratories,Smallcap
 NHPC,NHPC,Midcap
-NAM-INDIA,Nippon Life AMC,Midcap
+NAM-INDIA,Nippon Life India Asset Management,Midcap
+NLCINDIA,NLC India,Midcap
 NMDC,NMDC,Midcap
+NSLNISP,NMDC Steel,Smallcap
 NTPC,NTPC,Nifty 50
+NTPCGREEN,NTPC Green Energy,Midcap
+NUVAMA,Nuvama Wealth Management,Smallcap
+NUVOCO,Nuvoco Vistas Corporation,Smallcap
 OBEROIRLTY,Oberoi Realty,Midcap
+ONGC,Oil & Natural Gas Corporation,Nifty 50
 OIL,Oil India,Midcap
-PAYTM,One97 (Paytm),Midcap
-ONGC,ONGC,Nifty 50
-OFSS,Oracle Financial Services,Midcap
+OLAELEC,Ola Electric Mobility,Smallcap
+OLECTRA,Olectra Greentech,Smallcap
+PAYTM,One 97 Communications,Midcap
+ONESOURCE,Onesource Specialty Pharma,Smallcap
+OFSS,Oracle Financial Services Software,Midcap
 PAGEIND,Page Industries,Midcap
+PARADEEP,Paradeep Phosphates,Smallcap
 PATANJALI,Patanjali Foods,Midcap
-POLICYBZR,PB Fintech (Policybazaar),Midcap
+POLICYBZR,PB Fintech,Midcap
+PCBL,PCBL Chemical,Smallcap
 PERSISTENT,Persistent Systems,Midcap
 PETRONET,Petronet LNG,Midcap
+PGEL,PG Electroplast,Smallcap
 PHOENIXLTD,Phoenix Mills,Midcap
+PWL,Physicswallah,Smallcap
 PIIND,PI Industries,Midcap
-PIDILITIND,Pidilite,Next 50
+PIDILITIND,Pidilite Industries,Next 50
+PINELABS,Pine Labs,Smallcap
+PIRAMALFIN,Piramal Finance,Midcap
+PPLPHARMA,Piramal Pharma,Smallcap
 PNBHOUSING,PNB Housing Finance,Smallcap
-POLYCAB,Polycab,Midcap
-PFC,Power Finance Corp,Next 50
-POWERGRID,Power Grid,Nifty 50
+POLYMED,Poly Medicure,Smallcap
+POLYCAB,Polycab India,Next 50
+POONAWALLA,Poonawalla Fincorp,Smallcap
+PFC,Power Finance Corporation,Next 50
+POWERGRID,Power Grid Corporation of India,Nifty 50
 PREMIERENE,Premier Energies,Midcap
-PRESTIGE,Prestige Estates,Midcap
+PRESTIGE,Prestige Estates Projects,Midcap
+PFOCUS,Prime Focus,Smallcap
+PRIVISCL,Privi Speciality Chemicals,Smallcap
+PTCIL,PTC Industries,Smallcap
 PNB,Punjab National Bank,Next 50
-PVRINOX,PVR Inox,Smallcap
-RADICO,Radico Khaitan,Smallcap
-RAILTEL,RailTel,Smallcap
+PVRINOX,PVR INOX,Smallcap
+RRKABEL,R R Kabel,Smallcap
+RADICO,Radico Khaitan,Midcap
+RVNL,Rail Vikas Nigam,Midcap
+RAILTEL,Railtel Corporation Of India,Smallcap
+RAINBOW,Rainbow Childrens Medicare,Smallcap
 RKFORGE,Ramkrishna Forgings,Smallcap
 RBLBANK,RBL Bank,Smallcap
-RECLTD,REC,Next 50
+RECLTD,REC,Midcap
 REDINGTON,Redington,Smallcap
-RELIANCE,Reliance,Nifty 50
+RELIANCE,Reliance Industries,Nifty 50
+RPOWER,Reliance Power,Smallcap
+RHIM,RHI MAGNESITA INDIA LTD.,Smallcap
 RITES,RITES,Smallcap
-SAIL,SAIL,Midcap
-MOTHERSON,Samvardhana Motherson,Next 50
-SBICARD,SBI Card,Midcap
-SBILIFE,SBI Life,Nifty 50
-SHREECEM,Shree Cement,Next 50
+RUBICON,Rubicon Research,Smallcap
+SAGILITY,Sagility,Smallcap
+SAILIFE,Sai Life Sciences,Smallcap
+SAMMAANCAP,Sammaan Capital,Smallcap
+MOTHERSON,Samvardhana Motherson International,Next 50
+SANSERA,Sansera Engineering,Smallcap
+SARDAEN,Sarda Energy and Minerals,Smallcap
+SBICARD,SBI Cards and Payment Services,Midcap
+SBILIFE,SBI Life Insurance Company,Nifty 50
+SCHAEFFLER,Schaeffler India,Midcap
+SCHNEIDER,Schneider Electric Infrastructure,Smallcap
+SCI,Shipping Corporation of India,Smallcap
+SHREECEM,Shree Cement,Midcap
 SHRIRAMFIN,Shriram Finance,Nifty 50
+SHYAMMETL,Shyam Metalics and Energy,Smallcap
 SIEMENS,Siemens,Next 50
-SJVN,SJVN,Midcap
+ENRIN,Siemens Energy India,Next 50
+SIGNATURE,Signatureglobal (India),Smallcap
+SJVN,SJVN,Smallcap
 SOBHA,Sobha,Smallcap
-SOLARINDS,Solar Industries,Midcap
-SONACOMS,Sona BLW,Midcap
-SONATSOFTW,Sonata Software,Smallcap
+SOLARINDS,Solar Industries India,Next 50
+SONACOMS,Sona BLW Precision Forgings,Smallcap
+SHRIPISTON,SPR Auto Technologies,Smallcap
 SRF,SRF,Midcap
+STARHEALTH,Star Health and Allied Insurance Company,Smallcap
 SBIN,State Bank of India,Nifty 50
-SUNPHARMA,Sun Pharma,Nifty 50
+SAIL,Steel Authority of India,Midcap
+STLTECH,Sterlite Technologies,Smallcap
+SUMICHEM,Sumitomo Chemical India,Smallcap
+SUNPHARMA,Sun Pharmaceutical Industries,Nifty 50
+SUNTV,Sun TV Network,Smallcap
+SUNDARMFIN,Sundaram Finance,Midcap
 SUPREMEIND,Supreme Industries,Midcap
 SUZLON,Suzlon Energy,Midcap
+SWANCORP,Swan Corp,Smallcap
+SWIGGY,Swiggy,Midcap
+SYNGENE,Syngene International,Smallcap
+SYRMA,Syrma SGS Technology,Smallcap
+TATACAP,Tata Capital,Next 50
 TATACHEM,Tata Chemicals,Smallcap
 TATACOMM,Tata Communications,Midcap
-TATACONSUM,Tata Consumer,Nifty 50
-TATAELXSI,Tata Elxsi,Midcap
-TATAPOWER,Tata Power,Next 50
+TCS,Tata Consultancy Services,Nifty 50
+TATACONSUM,Tata Consumer Products,Nifty 50
+TATAELXSI,Tata Elxsi,Smallcap
+TATAINVEST,Tata Investment Corporation,Midcap
+TMCV,Tata Motors,Next 50
+TMPV,Tata Motors Passenger Vehicles,Nifty 50
+TATAPOWER,Tata Power Co.,Next 50
 TATASTEEL,Tata Steel,Nifty 50
-TCS,TCS,Nifty 50
+TATATECH,Tata Technologies,Smallcap
+TTML,Tata Teleservices (Maharashtra),Smallcap
+TBOTEK,TBO Tek,Smallcap
+TDPOWERSYS,TD Power Systems,Smallcap
 TECHM,Tech Mahindra,Nifty 50
+TECHNOE,Techno Electric & Engineering Company,Smallcap
+TEGA,Tega Industries,Smallcap
 TEJASNET,Tejas Networks,Smallcap
+TENNIND,Tenneco Clean Air India,Smallcap
+THANGAMAYL,Thangamayil Jewellery,Smallcap
+NIACL,The New India Assurance Company,Smallcap
+RAMCOCEM,The Ramco Cements,Smallcap
+THERMAX,Thermax,Midcap
+TIMKEN,Timken India,Smallcap
 TITAGARH,Titagarh Rail Systems,Smallcap
-TITAN,Titan,Nifty 50
-TORNTPHARM,Torrent Pharma,Next 50
+TITAN,Titan Company,Nifty 50
+TORNTPHARM,Torrent Pharmaceuticals,Next 50
 TORNTPOWER,Torrent Power,Midcap
+TARIL,Transformers And Rectifiers (India),Smallcap
 TRENT,Trent,Nifty 50
 TRIDENT,Trident,Smallcap
-TIINDIA,Tube Investments,Midcap
-TVSMOTOR,TVS Motor,Next 50
+TRITURBINE,Triveni Turbine,Smallcap
+TIINDIA,Tube Investments of India,Midcap
+TVSMOTOR,TVS Motor Company,Next 50
+UCOBANK,UCO Bank,Smallcap
 ULTRACEMCO,UltraTech Cement,Nifty 50
-UNITDSPR,United Spirits,Next 50
+UNIONBANK,Union Bank of India,Next 50
+UBL,United Breweries,Midcap
+UNITDSPR,United Spirits,Midcap
+UNOMINDA,UNO Minda,Midcap
 UPL,UPL,Midcap
-UTIAMC,UTI AMC,Smallcap
+URBANCO,Urban Company,Smallcap
+USHAMART,Usha Martin,Smallcap
+UTIAMC,UTI Asset Management Company,Smallcap
+VTL,Vardhman Textiles,Smallcap
 VBL,Varun Beverages,Next 50
 VEDL,Vedanta,Next 50
-IDEA,Vodafone Idea,Midcap
+VAML,Vedanta Aluminium Metal,Next 50
+VISL,Vedanta Iron and Steel,Smallcap
+VOGL,Vedanta Oil and Gas,Smallcap
+VEDPOWER,Vedanta Power,Smallcap
+VIJAYA,Vijaya Diagnostic Centre,Smallcap
+VMM,Vishal Mega Mart,Midcap
+IDEA,Vodafone Idea,Next 50
 VOLTAS,Voltas,Midcap
 WAAREEENER,Waaree Energies,Midcap
 WELCORP,Welspun Corp,Smallcap
 WELSPUNLIV,Welspun Living,Smallcap
-WIPRO,Wipro,Nifty 50
+WHIRLPOOL,Whirlpool of India,Smallcap
+WIPRO,Wipro,Next 50
+WOCKPHARMA,Wockhardt,Smallcap
 YESBANK,Yes Bank,Midcap
+ZEEL,Zee Entertainment Enterprises,Smallcap
 ZENTEC,Zen Technologies,Smallcap
-ZENSARTECH,Zensar Technologies,Smallcap
+ZENSARTECH,Zensar Technolgies,Smallcap
+ZFCVINDIA,ZF Commercial Vehicle Control Systems India,Smallcap
 ZYDUSLIFE,Zydus Lifesciences,Next 50
+ZYDUSWELL,Zydus Wellness,Smallcap

@@ -250,6 +250,8 @@ function tick(key,i,el){let a=LS.get(key,[]);a=el.checked?[...new Set([...a,i])]
 function drawPicks(){
  hero(`Top <b>2 picks</b> for each time frame`,`If you buy today (${D.asof}). Success % = how often the same plan worked on this stock in the past 15 years. Risk = how hard it can swing and fall (Low / Medium / High). Past results do not promise future results.`,
   [[D.count,'stocks checked'],['15 yrs','price history'],['NSE','all prices'],['5','pick groups'],[D.asof.split(',')[0],'data date']]);
+ const ch=D.changes;if(ch&&(ch.added?.length||ch.removed?.length)){const nm=a=>a.slice(0,8).join(', ')+(a.length>8?` +${a.length-8} more`:'');
+  document.getElementById('hero').insertAdjacentHTML('beforeend',`<p style="margin-top:12px;font-size:12.5px">📋 NSE list update: ${ch.added?.length?`<b style="color:var(--g2)">+${ch.added.length} added</b> (${nm(ch.added)}) `:''}${ch.removed?.length?`<b style="color:var(--r)">-${ch.removed.length} removed</b> (${nm(ch.removed)})`:''}</p>`)}
  document.getElementById('main').innerHTML=Object.entries(HZ).map(([k,h],i)=>{
   const ps=D.picks[k].map(x=>S[x]);
   return `<div class="sec ${i===0?'first':''}"><div class="sh"><h2><span class="tag">${h.t.toUpperCase()}</span>${h.hold}</h2><p>${k==='y15'?'No price stop loss: review only if the business weakens.':k==='mb'?'Fast-growing mid-cap companies. Can double - or fall hard. Small amounts only.':k==='sc'?'Best small companies today. Biggest swings - small amounts only, always use the stop loss.':'Exit at stop loss or target, whichever comes first.'}</p></div>
@@ -258,7 +260,7 @@ function drawPicks(){
 function note(){return `<div class="note"><b>Research tool only, not financial advice.</b> Data from Yahoo Finance (free, may be late or missing). Company numbers are today's values, so the past test checks price behaviour only. * 10/15-year values assume steady growth and can be much lower. Picks are listed A-Z.</div>`}
 /* ---------- portfolio ---------- */
 const H=()=>LS.get('sp_holdings',[]);const setH=h=>LS.set('sp_holdings',h);
-function calc(h){const q=h.lots.reduce((a,l)=>a+ +l.qty,0),inv=h.lots.reduce((a,l)=>a+l.qty*l.price,0),avg=q?inv/q:0,cur=S[h.symbol]?.price??avg;return{q,inv,avg,cur,val:q*cur,pl:q*cur-inv,plp:inv?(q*cur/inv-1)*100:0}}
+function calc(h){const q=h.lots.reduce((a,l)=>a+ +l.qty,0),inv=h.lots.reduce((a,l)=>a+l.qty*l.price,0),avg=q?inv/q:0,cur=S[h.symbol]?.price??LIVEX[h.symbol]??avg;return{q,inv,avg,cur,val:q*cur,pl:q*cur-inv,plp:inv?(q*cur/inv-1)*100:0}}
 function status(h,c){if(h.horizon==='y15'){return S[h.symbol]&&c.cur<S[h.symbol].t.d200?['warn','Below 200-day avg - review business']:['ok','Long-term hold']}
  if(h.target&&c.cur>=h.target)return['win','Target hit - book profit'];if(h.sl&&c.cur<=h.sl)return['bad','Stop loss hit - exit as planned'];
  if(h.sl&&c.cur<=h.sl*1.05)return['warn','Near stop loss'];return['ok','On track']}
@@ -301,7 +303,7 @@ function drawWatch(){
  let h=`<div class="tools"><select id="wsel" style="max-width:320px">${opts}</select><button class="btn g" onclick="addW(document.getElementById('wsel').value);draw()">+ Watch</button></div>`;
  if(!w.length)h+=`<div class="empty">Nothing here yet. Tap <b>☆ Watch</b> on any stock. Stocks you buy are added here by themselves.</div>`;
  else h+=`<div class="cards">${w.map(x=>{const s=S[x.symbol];
-  if(!s)return `<div class="card"><div class="ct"><div class="nm">${x.name}</div></div><div class="bt">No data - search it again.</div><div class="cf"><button class="btn r" onclick="toggleW('${x.symbol}')">Remove</button></div></div>`;
+  if(!s)return `<div class="card"><div class="ct"><div class="nm">${x.name}</div></div><div class="bt">Not in the NSE index lists any more, so no scores.${LIVEX[x.symbol]?` Live price <b>${inr(LIVEX[x.symbol])}</b>.`:''}</div><div class="cf"><button class="btn r" onclick="toggleW('${x.symbol}')">Remove</button></div></div>`;
   const f=fits(s),oi=hs.findIndex(y=>y.symbol===x.symbol),c=oi>=0?calc(hs[oi]):null,k=f.find(q=>q!=='y15')||(f[0]||'y1'),z=s[k]||s.y1;
   const at=x.below&&s.price<=x.below,[stc,stt]=at?['win','At your buy price']:f.length?['ok','Fits: '+f.map(q=>HZ[q].t).join(', ')]:['warn','Wait - no plan fits today'];
   const ch=x.addp?(s.price/x.addp-1)*100:null;
@@ -401,13 +403,14 @@ LS.get('sp_extra',[]).forEach(x=>{if(!S[x.symbol])S[x.symbol]=x});   // stocks f
  const d=m?new Date(`${m[2]} ${m[1]}, ${m[3]}`):null,age=d?Math.floor((Date.now()-d)/864e5):0;
  el.textContent=`Data: ${D.asof}${age>=1?` (${age} day${age>1?'s':''} old)`:''}`;el.classList.toggle('old',age>=1)})();
 /* ---------- live prices (Yahoo, may lag ~15 min) ---------- */
-function applyLive(q){for(const[sym,v]of Object.entries(q||{})){const s=S[sym];if(!s||!(v.p>0))continue;s.price=v.p;s.live=v.t;
+const LIVEX={};   // live prices of owned/watched stocks that left the index lists
+function applyLive(q){for(const[sym,v]of Object.entries(q||{})){const s=S[sym];if(!(v.p>0))continue;if(!s){LIVEX[sym]=v.p;continue}s.price=v.p;s.live=v.t;
  for(const k of['y1','y2','y15','mb','sc']){const z=s[k];if(!z)continue;z.buy=v.p;if(z.target)z.gain=+((z.target/v.p-1)*100).toFixed(1);if(z.sl)z.risk=+((1-z.sl/v.p)*100).toFixed(1);if(z.target&&z.sl&&v.p>z.sl)z.rr=+((z.target-v.p)/(v.p-z.sl)).toFixed(2)}}}
 function liveLabel(){const l=LS.get('sp_live',null);document.getElementById('slive').textContent=l?'· Live prices '+new Date(l.ts).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):''}
 function getQuotes(syms){if(window.AndroidBridge&&AndroidBridge.quotes)return new Promise((res,rej)=>{const t=setTimeout(()=>rej('timeout'),40000);window.__q=q=>{clearTimeout(t);res(q)};AndroidBridge.quotes(syms.join(','))});
  return fetch('/api/quotes?s='+encodeURIComponent(syms.join(','))).then(r=>{if(!r.ok)throw 0;return r.json()})}
 async function livePrices(quiet){
- const syms=[...new Set([...W().map(x=>x.symbol),...H().map(x=>x.symbol),...Object.values(D.picks).flat()])].filter(x=>S[x]);
+ const syms=[...new Set([...W().map(x=>x.symbol),...H().map(x=>x.symbol),...Object.values(D.picks).flat()])];
  try{const q=await getQuotes(syms),n=Object.keys(q).length;if(!n)throw 0;LS.set('sp_live',{ts:Date.now(),q});applyLive(q);draw();liveLabel();if(!quiet)toast(`Live prices updated (${n} stocks)`);return n}
  catch(e){if(!quiet)toast('Live prices not available right now');return 0}}
 {const l=LS.get('sp_live',null);if(l&&l.ts>(D.ts||0)*1000)applyLive(l.q)}

@@ -308,6 +308,47 @@ def pick(rows, key, rule, used=None):
     return sorted((x["symbol"] for x in best), key=lambda s: next(r["name"].lower() for r in rows if r["symbol"] == s))
 
 
+INDEX_LISTS = (("Nifty 50", "nifty50"), ("Next 50", "niftynext50"),
+               ("Midcap", "niftymidcap150"), ("Smallcap", "niftysmallcap250"))
+
+
+def refresh_universe():
+    """Rebuild universe.csv from the official NSE index lists (niftyindices.com).
+    If a list cannot be downloaded, that group keeps its stocks from the old file."""
+    import urllib.request
+    old = load_universe()
+    rows, seen, note = [], set(), []
+    for grp, key in INDEX_LISTS:
+        got = []
+        try:
+            req = urllib.request.Request(f"https://www.niftyindices.com/IndexConstituent/ind_{key}list.csv",
+                                         headers={"User-Agent": "Mozilla/5.0"})
+            text = urllib.request.urlopen(req, timeout=20).read().decode("utf-8-sig")
+            for r in csv.DictReader(text.splitlines()):
+                sym = (r.get("Symbol") or "").strip()
+                name = (r.get("Company Name") or "").strip()
+                for tail in (" Ltd.", " Ltd", " Limited"):
+                    if name.endswith(tail):
+                        name = name[: -len(tail)]
+                if sym:
+                    got.append({"symbol": sym, "name": name or sym, "group": grp})
+        except Exception as e:
+            note.append(f"{grp}: {e}")
+        if len(got) < 40:                       # download failed or looks wrong: keep the old stocks of this group
+            got = [r for r in old if r["group"] == grp]
+            note.append(f"{grp}: kept old list")
+        for r in got:
+            if r["symbol"] not in seen:
+                seen.add(r["symbol"]); rows.append(r)
+    rows.sort(key=lambda r: r["name"].lower())
+    with open(HERE / "universe.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["symbol", "name", "group"]); w.writeheader(); w.writerows(rows)
+    added = sorted({r["symbol"] for r in rows} - {r["symbol"] for r in old})
+    removed = sorted({r["symbol"] for r in old} - {r["symbol"] for r in rows})
+    print(f"Stock list: {len(rows)} stocks, +{len(added)} added, -{len(removed)} removed. {'; '.join(note)}")
+    return {"added": added, "removed": removed}
+
+
 def load_universe():
     with open(HERE / "universe.csv", newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
@@ -317,6 +358,7 @@ def main():
     if "--rebuild" in sys.argv:     # re-rank + rebuild page from saved data, no download
         data = json.loads((HERE / "site" / "data.json").read_text(encoding="utf-8"))
         return publish(data["stocks"], data["skipped"], data["asof"])
+    changes = refresh_universe() if "--no-list-update" not in sys.argv else None
     uni = load_universe()
     rows, skipped = [], []
     for i, u in enumerate(uni, 1):
@@ -331,7 +373,7 @@ def main():
         time.sleep(0.3)
     print()
     rows.sort(key=lambda x: x["name"].lower())
-    publish(rows, skipped, dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%d %b %Y, %H:%M"))
+    publish(rows, skipped, dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%d %b %Y, %H:%M"), changes)
 
 
 def _old_ts():
@@ -341,7 +383,7 @@ def _old_ts():
         return 0
 
 
-def publish(rows, skipped, asof):
+def publish(rows, skipped, asof, changes=None):
     for x in rows:
         extras(x)
     used = set()
@@ -352,7 +394,12 @@ def publish(rows, skipped, asof):
         "mb": pick(rows, "mb", used=used, rule=lambda x: x["mb"]["score"] >= 70 and x["group"] in ("Midcap", "Other") and (x["mb"]["rr"] or 0) >= 1.5),
         "sc": pick(rows, "sc", used=used, rule=lambda x: x["group"] == "Smallcap" and x["scores"]["fund"] >= 50 and (x["sc"]["rr"] or 0) >= 1.5),
     }
-    data = {"asof": asof, "ts": int(time.time()) if "--rebuild" not in sys.argv else _old_ts(), "count": len(rows),
+    if changes is None:
+        try:
+            changes = json.loads((HERE / "site" / "data.json").read_text(encoding="utf-8")).get("changes")
+        except Exception:
+            changes = None
+    data = {"changes": changes, "asof": asof, "ts": int(time.time()) if "--rebuild" not in sys.argv else _old_ts(), "count": len(rows),
             "skipped": skipped, "picks": picks, "stocks": rows}
     site = HERE / "site"
     site.mkdir(exist_ok=True)
