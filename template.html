@@ -136,7 +136,7 @@ dialog::backdrop{background:rgba(5,10,8,.55);backdrop-filter:blur(2px)}
 .sugg div{padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}.sugg div:hover,.sugg div.on{background:var(--gs)}
 .sugg small{color:var(--mute)}
 .btn.k2{background:var(--bk2);color:#fff;border:1px solid #2a332e}.btn.k2:hover{border-color:var(--g)}.btn:disabled{opacity:.6;cursor:wait}
-.sdate{font-size:12px;color:#9fb0a8;white-space:nowrap}.sdate.old{color:var(--am)}
+.sdate{font-size:12px;color:#9fb0a8;white-space:nowrap}#sdate.old{color:var(--am)}
 .prog{display:flex;align-items:center;gap:10px;margin-top:8px;color:#cfe;font-size:12.5px}
 .pbar{flex:1;height:8px;background:var(--bk2);border-radius:5px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--g2));transition:width .4s}
 .xb{font-size:10px;font-weight:800;background:var(--bk);color:var(--g2);border-radius:5px;padding:1px 6px;margin-right:3px;letter-spacing:.4px}
@@ -168,7 +168,7 @@ dialog::backdrop{background:rgba(5,10,8,.55);backdrop-filter:blur(2px)}
  <div class="sbox"><input id="sq" type="search" autocomplete="off" placeholder="Search any NSE stock - name or symbol (e.g. Asian Paints, IRCTC)"><div id="sugg" class="sugg"></div></div>
  <button class="btn g" onclick="searchStock()">Search</button>
  <button class="btn k2" id="rbtn" onclick="refreshAll()">⟳ Get up to date</button>
- <div class="sdate" id="sdate"></div>
+ <div class="sdate"><span id="sdate"></span> <b id="slive" style="color:var(--g2)"></b></div>
 </div><div class="wrap"><div id="prog" class="prog" hidden><div class="pbar"><i id="pfill"></i></div><span id="ptxt"></span></div></div></div>
 <section class="hero"><div class="wrap" id="hero"></div></section>
 <main class="wrap" id="main"></main>
@@ -400,6 +400,17 @@ LS.get('sp_extra',[]).forEach(x=>{if(!S[x.symbol])S[x.symbol]=x});   // stocks f
 (function(){const el=document.getElementById('sdate'),m=D.asof.match(/^(\d+) (\w+) (\d+)/);
  const d=m?new Date(`${m[2]} ${m[1]}, ${m[3]}`):null,age=d?Math.floor((Date.now()-d)/864e5):0;
  el.textContent=`Data: ${D.asof}${age>=1?` (${age} day${age>1?'s':''} old)`:''}`;el.classList.toggle('old',age>=1)})();
+/* ---------- live prices (Yahoo, may lag ~15 min) ---------- */
+function applyLive(q){for(const[sym,v]of Object.entries(q||{})){const s=S[sym];if(!s||!(v.p>0))continue;s.price=v.p;s.live=v.t;
+ for(const k of['y1','y2','y15','mb','sc']){const z=s[k];if(!z)continue;z.buy=v.p;if(z.target)z.gain=+((z.target/v.p-1)*100).toFixed(1);if(z.sl)z.risk=+((1-z.sl/v.p)*100).toFixed(1);if(z.target&&z.sl&&v.p>z.sl)z.rr=+((z.target-v.p)/(v.p-z.sl)).toFixed(2)}}}
+function liveLabel(){const l=LS.get('sp_live',null);document.getElementById('slive').textContent=l?'· Live prices '+new Date(l.ts).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):''}
+function getQuotes(syms){if(window.AndroidBridge&&AndroidBridge.quotes)return new Promise((res,rej)=>{const t=setTimeout(()=>rej('timeout'),40000);window.__q=q=>{clearTimeout(t);res(q)};AndroidBridge.quotes(syms.join(','))});
+ return fetch('/api/quotes?s='+encodeURIComponent(syms.join(','))).then(r=>{if(!r.ok)throw 0;return r.json()})}
+async function livePrices(quiet){
+ const syms=[...new Set([...W().map(x=>x.symbol),...H().map(x=>x.symbol),...Object.values(D.picks).flat()])].filter(x=>S[x]);
+ try{const q=await getQuotes(syms),n=Object.keys(q).length;if(!n)throw 0;LS.set('sp_live',{ts:Date.now(),q});applyLive(q);draw();liveLabel();if(!quiet)toast(`Live prices updated (${n} stocks)`);return n}
+ catch(e){if(!quiet)toast('Live prices not available right now');return 0}}
+{const l=LS.get('sp_live',null);if(l&&l.ts>(D.ts||0)*1000)applyLive(l.q)}
 const sq=document.getElementById('sq'),sugg=document.getElementById('sugg');let sel=-1;
 function matches(){const f=sq.value.trim().toLowerCase();if(!f)return[];return Object.values(S).filter(s=>(s.name+' '+s.symbol).toLowerCase().includes(f)).slice(0,6)}
 function showSugg(){const m=matches();sel=-1;sugg.innerHTML=m.map(s=>`<div onmousedown="pickSugg('${s.symbol}')"><span><b>${s.name}</b> <small>NSE: ${s.symbol}</small></span><small>${inr(s.price)}</small></div>`).join('')+(sq.value.trim()?`<div onmousedown="searchStock()"><span>🔎 Search all NSE for "<b>${sq.value.trim().replace(/</g,'')}</b>" (fresh data)</span></div>`:'')}
@@ -421,9 +432,12 @@ async function refreshAll(){
  if(APP){const b=document.getElementById('rbtn');b.disabled=true;toast('Checking for new data...');
   try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
    if((d.ts||0)>(D.ts||0)){localStorage.setItem('sp_data',JSON.stringify(d));toast('Updated to '+d.asof+' - reloading');setTimeout(()=>location.reload(),700)}
-   else{toast('Already up to date ('+D.asof+'). New data comes every weekday evening.');b.disabled=false}}
+   else{const n=await livePrices(true);toast(n?`Live prices updated (${n} stocks). Scores are from ${D.asof}.`:'Already up to date ('+D.asof+')');b.disabled=false}}
   catch(e){toast('No internet or data not ready - showing '+D.asof);b.disabled=false}return}
- if(!confirm('Get all '+D.count+' stocks up to date now? Takes about 10 minutes.'))return;
+ const n=await livePrices(true);
+ if(!confirm((n?`Live prices updated for ${n} stocks.
+
+`:'')+'Also re-check all '+D.count+' stocks now (scores, success %, risk)? Takes about 10 minutes.'))return;
  try{await fetch('/api/refresh',{method:'POST'})}catch(e){toast('Refresh needs the server - open the page with Open_Stock_Picker.bat');return}
  const b=document.getElementById('rbtn'),pg=document.getElementById('prog');b.disabled=true;pg.hidden=false;
  const t=setInterval(async()=>{try{const p=await (await fetch('/api/progress')).json();
@@ -433,7 +447,8 @@ async function updExtras(){   // searched stocks you watch or own are not in the
  const want=new Set([...W().map(x=>x.symbol),...H().map(x=>x.symbol)]),ex=LS.get('sp_extra',[]);
  for(const e of ex)if(want.has(e.symbol)){try{const r=await fetch('/api/stock?q='+encodeURIComponent(e.symbol));if(r.ok){const x=await r.json();if(!x.error){x.searched=new Date().toLocaleString('en-IN');Object.assign(e,x)}}}catch(err){}}
  LS.set('sp_extra',ex)}
-draw();
+draw();liveLabel();
+if(APP||location.protocol.startsWith('http'))setTimeout(()=>livePrices(true),800);
 </script>
 </body>
 </html>
