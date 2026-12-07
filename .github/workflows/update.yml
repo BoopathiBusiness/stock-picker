@@ -1,9 +1,9 @@
 name: Update stock data
-# Runs the picker on GitHub every weekday evening (after NSE close) and publishes data.json
+# Runs the picker on GitHub every hour on weekdays (09:47-16:47 IST) and publishes data.json
 # on the "data" branch. The phone app's "Get up to date" button reads that file.
 on:
   schedule:
-    - cron: "47 11 * * 1-5"   # 16:47 IST, Mon-Fri
+    - cron: "17 4-11 * * 1-5"   # every hour 09:47-16:47 IST, Mon-Fri (all stocks re-checked + new picks)
   workflow_dispatch: {}        # "Run workflow" button on GitHub
 permissions:
   contents: write

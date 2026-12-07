@@ -432,7 +432,7 @@ async function refreshAll(){
  if(APP){const b=document.getElementById('rbtn');b.disabled=true;toast('Checking for new data...');
   try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
    if((d.ts||0)>(D.ts||0)){localStorage.setItem('sp_data',JSON.stringify(d));toast('Updated to '+d.asof+' - reloading');setTimeout(()=>location.reload(),700)}
-   else{const n=await livePrices(true);toast(n?`Live prices updated (${n} stocks). Scores are from ${D.asof}.`:'Already up to date ('+D.asof+')');b.disabled=false}}
+   else{const n=await livePrices(true);toast(n?`Live prices updated (${n} stocks). Picks are from ${D.asof} - re-checked every hour on weekdays.`:'Already up to date ('+D.asof+')');b.disabled=false}}
   catch(e){toast('No internet or data not ready - showing '+D.asof);b.disabled=false}return}
  const n=await livePrices(true);
  if(!confirm((n?`Live prices updated for ${n} stocks.
